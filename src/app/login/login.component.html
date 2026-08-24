@@ -1,0 +1,53 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <h2>Accesso Chirurgo</h2>
+
+    <form [formGroup]="form">
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput placeholder="pat@example.com" formControlName="email">
+
+        <mat-error *ngIf="form.get('email')?.hasError('required')">
+          L'email è obbligatoria
+        </mat-error>
+
+        <mat-error *ngIf="form.get('email')?.hasError('email')">
+          Inserisci un'email valida
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+
+        <input matInput
+               [type]="hide() ? 'password' : 'text'"
+               formControlName="password">
+
+        <button mat-icon-button matSuffix
+                (click)="clickEvent($event)"
+                [attr.aria-label]="'Hide password'"
+                [attr.aria-pressed]="hide()">
+          <mat-icon>{{ hide() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+
+        <mat-error *ngIf="form.get('password')?.hasError('required')">
+          La password è obbligatoria
+        </mat-error>
+      </mat-form-field>
+
+    </form>
+
+ <button mat-raised-button
+        class="login-btn"
+        color="primary"
+        [disabled]="form.invalid"
+        (click)="login()">
+  Accedi
+</button>
+
+
+    <p class="errore" *ngIf="errore">{{ errore }}</p>
+
+  </mat-card>
+</div>

@@ -1,0 +1,30 @@
+.dashboard-container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+.calendar-card, .pending-card {
+  flex: 1;
+  padding: 20px;
+  border-radius: 16px;
+  border: 2px solid #90caf9;
+  background: white;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+  color: #1976d2;
+  margin-bottom: 20px;
+}
+
+.appointment, .request {
+  padding: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}

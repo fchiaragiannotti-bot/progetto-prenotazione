@@ -1,0 +1,46 @@
+<div class="dashboard-container">
+
+  <mat-card class="calendar-card">
+    <h2>Appuntamenti Confermati</h2>
+
+    <div *ngIf="accettate.length === 0">
+      <p>Nessun appuntamento confermato.</p>
+    </div>
+
+    <div *ngFor="let p of accettate" class="appointment">
+      <p><strong>{{ p.clienteNome }}</strong></p>
+      <p>{{ p.dataOra }}</p>
+      <p>Sede: {{ p.sedeId }}</p>
+    </div>
+  </mat-card>
+
+  <!-- RICHIESTE IN ATTESA -->
+  <mat-card class="pending-card">
+    <h2>Richieste in Attesa</h2>
+
+    <div *ngIf="inAttesa.length === 0">
+      <p>Nessuna richiesta in attesa.</p>
+    </div>
+
+    <div *ngFor="let p of inAttesa" class="request">
+      <p><strong>{{ p.clienteNome }}</strong></p>
+      <p>{{ p.dataOra }}</p>
+      <p>Sede: {{ p.sedeId }}</p>
+
+      <div class="actions">
+        <button mat-raised-button color="primary" (click)="accetta(p.id)">
+          Accetta
+        </button>
+
+        <button mat-raised-button color="warn" (click)="rifiuta(p.id)">
+          Rifiuta
+        </button>
+
+        <button mat-stroked-button color="accent">
+          In Attesa
+        </button>
+      </div>
+    </div>
+  </mat-card>
+
+</div>
