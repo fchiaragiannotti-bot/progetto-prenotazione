@@ -1,5 +1,6 @@
 <div class="dashboard-container">
 
+  <!-- APPUNTAMENTI CONFERMATI -->
   <mat-card class="calendar-card">
     <h2>Appuntamenti Confermati</h2>
 
@@ -7,10 +8,30 @@
       <p>Nessun appuntamento confermato.</p>
     </div>
 
-    <div *ngFor="let p of accettate" class="appointment">
-      <p><strong>{{ p.clienteNome }}</strong></p>
-      <p>{{ p.dataOra }}</p>
-      <p>Sede: {{ p.sedeId }}</p>
+    <div *ngFor="let p of accettate" class="appointment-card">
+      <mat-card class="appointment-item">
+
+        <table class="appointment-table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Data</th>
+              <th>Ora</th>
+              <th>Sede</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>{{ p.clienteNome }}</td>
+              <td>{{ p.dataOra.toDate() | date:'dd.MM.yyyy' }}</td>
+              <td>{{ p.dataOra.toDate() | date:'HH:mm' }}</td>
+              <td>{{ p.sedeNome }}</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </mat-card>
     </div>
   </mat-card>
 
@@ -22,24 +43,36 @@
       <p>Nessuna richiesta in attesa.</p>
     </div>
 
-    <div *ngFor="let p of inAttesa" class="request">
-      <p><strong>{{ p.clienteNome }}</strong></p>
-      <p>{{ p.dataOra }}</p>
-      <p>Sede: {{ p.sedeId }}</p>
+    <div *ngFor="let p of inAttesa" class="appointment-card">
+      <mat-card class="appointment-item">
 
-      <div class="actions">
-        <button mat-raised-button color="primary" (click)="accetta(p.id)">
-          Accetta
-        </button>
+        <table class="appointment-table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Data</th>
+              <th>Ora</th>
+              <th>Sede</th>
+            </tr>
+          </thead>
 
-        <button mat-raised-button color="warn" (click)="rifiuta(p.id)">
-          Rifiuta
-        </button>
+          <tbody>
+            <tr>
+              <td>{{ p.clienteNome }}</td>
+              <td>{{ p.dataOra.toDate() | date:'dd.MM.yyyy' }}</td>
+              <td>{{ p.dataOra.toDate() | date:'HH:mm' }}</td>
+              <td>{{ p.sedeId }}</td>
+            </tr>
+          </tbody>
+        </table>
 
-        <button mat-stroked-button color="accent">
-          In Attesa
-        </button>
-      </div>
+        <div class="actions">
+          <button mat-raised-button color="primary" (click)="accetta(p.id)">Accetta</button>
+          <button mat-raised-button color="warn" (click)="rifiuta(p.id)">Rifiuta</button>
+          <button mat-stroked-button color="accent">In Attesa</button>
+        </div>
+
+      </mat-card>
     </div>
   </mat-card>
 

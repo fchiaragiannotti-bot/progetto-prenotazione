@@ -4,35 +4,56 @@ import { PrenotazioniService } from '../../../services/prenotazioni.service';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { FullCalendarModule } from '@fullcalendar/angular';
+import dayGridPlugin from '@fullcalendar/daygrid';
+import timeGridPlugin from '@fullcalendar/timegrid';
+import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 
 @Component({
   selector: 'app-dashboard-chirurgo',
-  imports: [ CommonModule,
+  imports: [
+    CommonModule,
     MatCardModule,
     MatButtonModule,
-    MatIconModule],
+    MatIconModule,
+    MatFormField,
+    MatLabel,
+    MatDatepickerModule,
+  ],
   templateUrl: './dashboard-chirurgo.component.html',
-  styleUrl: './dashboard-chirurgo.component.scss'
+  styleUrl: './dashboard-chirurgo.component.scss',
 })
 export class DashboardChirurgoComponent {
-
   inAttesa: any[] = [];
   accettate: any[] = [];
 
+  evento: any;
+
+  ngOnInit() {
+    this.prenotazioniService
+      .getPrenotazioniAccettate()
+      .subscribe((prenotazioni) => {
+        const p = prenotazioni[0];
+        const start = p['dataOra'].toDate();
+
+        this.evento = { start };
+      });
+  }
+
   constructor(private prenotazioniService: PrenotazioniService) {
-    this.prenotazioniService.getRichiesteInAttesa().subscribe(data => {
+    this.prenotazioniService.getRichiesteInAttesa().subscribe((data) => {
       this.inAttesa = data;
     });
 
-    this.prenotazioniService.getPrenotazioniAccettate().subscribe(data => {
+    this.prenotazioniService.getPrenotazioniAccettate().subscribe((data) => {
       this.accettate = data;
-      console.log(data)
+      console.log(data);
     });
-  
-
   }
 
   accetta(id: string) {
+    console.log('CLICK ACCETTA → ID:', id);
     this.prenotazioniService.accetta(id);
   }
 
@@ -42,6 +63,6 @@ export class DashboardChirurgoComponent {
 
   mettiInAttesa(id: string) {
     const ref = this.prenotazioniService;
-    ref.accetta(id); 
+    ref.accetta(id);
   }
 }

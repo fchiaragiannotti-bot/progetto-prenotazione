@@ -1,0 +1,51 @@
+.prenota-container {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.prenota-card {
+  width: 100%;
+  max-width: 560px;
+  padding: 24px;
+  border-radius: 16px;
+
+  h2 {
+    margin-bottom: 20px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  .riga-doppia {
+    display: flex;
+    gap: 12px;
+
+    mat-form-field {
+      flex: 1;
+    }
+  }
+
+  .submit-btn {
+    margin-top: 12px;
+    padding: 8px 0;
+
+    mat-icon {
+      margin-right: 6px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .riga-doppia {
+    flex-direction: column;
+    gap: 0;
+  }
+}

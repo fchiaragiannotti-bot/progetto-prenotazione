@@ -1,0 +1,29 @@
+<mat-toolbar class="home-toolbar">
+<button mat-icon-button class="menu-toggle" (click)="toggleMenu(); $event.stopPropagation()" [matMenuTriggerFor]="menu">
+        <mat-icon>{{ menuOpen ? 'close' : 'menu' }}</mat-icon>
+      </button>
+    <span class="brand">Clinica</span>
+
+  <span class="spacer"></span>
+
+  <button mat-raised-button color="accent" routerLink="/prenota" class="cta">
+    Prenota subito
+  </button>
+
+
+  <mat-menu #menu="matMenu">
+    <button mat-menu-item routerLink="/trattamenti">
+      <mat-icon>medical_services</mat-icon> Trattamenti
+    </button>
+    <button mat-menu-item routerLink="/sedi">
+      <mat-icon>place</mat-icon> Le nostre sedi
+    </button>
+    <button mat-menu-item routerLink="/le-mie-prenotazioni">
+      <mat-icon>event</mat-icon> Le mie prenotazioni
+    </button>
+  </mat-menu>
+</mat-toolbar>
+
+<main class="home-content">
+  <!-- contenuto pagina home -->
+</main>

@@ -1,7 +1,15 @@
 import { Injectable, inject } from '@angular/core';
 import {
-  Firestore, collection, collectionData, doc, updateDoc,
-  query, where, orderBy
+  Firestore,
+  collection,
+  collectionData,
+  doc,
+  addDoc,
+  updateDoc,
+  query,
+  where,
+  CollectionReference,
+  Timestamp,
 } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
 import { Prenotazione } from '../model/prenotazione.model';
@@ -9,33 +17,53 @@ import { Prenotazione } from '../model/prenotazione.model';
 @Injectable({ providedIn: 'root' })
 export class PrenotazioniService {
   private firestore = inject(Firestore);
-  private prenotazioniRef = collection(this.firestore, 'prenotazioni');
+  private prenotazioniRef = collection(
+    this.firestore,
+    'prenotazioni',
+  ) as CollectionReference<Prenotazione>;
 
   getRichiesteInAttesa(): Observable<Prenotazione[]> {
-    const q = query(
-      this.prenotazioniRef,
-      where('stato', '==', 'in_attesa'),
-      orderBy('dataOra', 'asc')
+    return collectionData(
+      query(this.prenotazioniRef, where('stato', '==', 'in_attesa')),
+      { idField: 'id' },
     );
-    return collectionData(q, { idField: 'id' }) as Observable<Prenotazione[]>;
   }
 
   getPrenotazioniAccettate(): Observable<Prenotazione[]> {
-    const q = query(
-      this.prenotazioniRef,
-      where('stato', '==', 'accettata'),
-      orderBy('dataOra', 'asc')
+    return collectionData(
+      query(this.prenotazioniRef, where('stato', '==', 'accettata')),
+      { idField: 'id' },
     );
-    return collectionData(q, { idField: 'id' }) as Observable<Prenotazione[]>;
   }
 
-  accetta(id: string): Promise<void> {
-    const ref = doc(this.firestore, 'prenotazioni', id);
+  creaPrenotazione(dati: {
+    clienteNome: string;
+    clienteContatto: string;
+    sedeNome: string;
+    trattamentoId: string;
+    dataOra: Date;
+    note?: string;
+  }) {
+    const nuovaPrenotazione: Prenotazione = {
+      clienteNome: dati.clienteNome,
+      clienteContatto: dati.clienteContatto,
+      sedeNome: dati.sedeNome,
+      trattamentoId: dati.trattamentoId,
+      dataOra: Timestamp.fromDate(dati.dataOra),
+      stato: 'in_attesa',
+      note: dati.note ?? '',
+      creataIl: Timestamp.now(),
+    };
+    return addDoc(this.prenotazioniRef, nuovaPrenotazione);
+  }
+
+  accetta(id: string) {
+    const ref = doc(this.prenotazioniRef, id);
     return updateDoc(ref, { stato: 'accettata' });
   }
 
-  rifiuta(id: string): Promise<void> {
-    const ref = doc(this.firestore, 'prenotazioni', id);
+  rifiuta(id: string) {
+    const ref = doc(this.prenotazioniRef, id);
     return updateDoc(ref, { stato: 'rifiutata' });
   }
 }

@@ -2,29 +2,73 @@
   display: flex;
   gap: 20px;
   padding: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
-.calendar-card, .pending-card {
-  flex: 1;
+/* CARD ESTERNE — SOLO QUESTE HANNO BORDO AZZURRO E SFONDO BIANCO */
+.calendar-card,
+.pending-card {
+  flex: 1 1 45%;                 /* affiancate su desktop */
   padding: 20px;
   border-radius: 16px;
-  border: 2px solid #90caf9;
-  background: white;
+  border: 2px solid #90caf9;     /* bordo azzurrino */
+  background: #ffffff;           /* sfondo bianco */
   box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  margin: 0 10px;                /* staccate dai bordi laterali */
+  min-width: 300px;              /* per mobile */
 }
 
+/* TITOLI */
 h2 {
   color: #1976d2;
   margin-bottom: 20px;
 }
 
-.appointment, .request {
-  padding: 15px;
-  border-bottom: 1px solid #e0e0e0;
+/* CARD INTERNE — NEUTRE */
+.appointment-card {
+  margin-top: 15px;
 }
 
+.appointment-item {
+  padding: 16px;
+  border-radius: 12px;
+  background: #fafafa;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* TABELLA */
+.appointment-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+
+.appointment-table th {
+  text-align: left;
+  padding: 8px;
+  font-weight: 600;
+  color: #555;
+  border-bottom: 1px solid #ddd;
+}
+
+.appointment-table td {
+  padding: 8px;
+  color: #333;
+}
+
+/* BOTTONI */
 .actions {
-  margin-top: 10px;
   display: flex;
   gap: 10px;
+  margin-top: 10px;
+}
+
+/* RESPONSIVE — SU MOBILE LE CARD ESTERNE VANNO UNA SOTTO L’ALTRA */
+@media (max-width: 768px) {
+  .calendar-card,
+  .pending-card {
+    flex: 1 1 100%;
+    margin: 10px 0;
+  }
 }

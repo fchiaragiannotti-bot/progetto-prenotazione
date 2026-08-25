@@ -5,20 +5,22 @@ import { PrenotazioneClienteComponent } from './cliente/prenotazione-cliente/pre
 import { LoginComponent } from './login/login.component';
 import { DashboardChirurgoComponent } from './chirurgo/dashboard-chirurgo/dashboard-chirurgo.component';
 import { chirurgoGuard } from './guards/chirurgo.guard';
+import { HomeComponent } from './cliente/home/home.component';
 
 export const routes: Routes = [
+  { path: '', component: HomeComponent, pathMatch: 'full' },
 
-  { path: '', redirectTo: 'cliente', pathMatch: 'full' },
-
-  // CLIENTE
   { path: 'cliente', component: DashboardClienteComponent },
   { path: 'registrazione-cliente', component: RegistrazioneClienteComponent },
   { path: 'prenotazione', component: PrenotazioneClienteComponent },
 
-  { path: 'chirurgo', component: DashboardChirurgoComponent, canActivate: [chirurgoGuard] },
+  {
+    path: 'chirurgo',
+    component: DashboardChirurgoComponent,
+    canActivate: [chirurgoGuard],
+  },
 
   { path: 'login', component: LoginComponent },
 
-  
-  { path: '**', redirectTo: 'cliente' }
+  { path: '**', redirectTo: 'cliente' },
 ];

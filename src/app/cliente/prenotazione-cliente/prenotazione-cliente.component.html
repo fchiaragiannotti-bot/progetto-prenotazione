@@ -1,1 +1,67 @@
-<p>prenotazione-cliente works!</p>
+<div class="prenota-container">
+  <mat-card class="prenota-card">
+    <h2>Prenota un trattamento</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <mat-form-field appearance="outline">
+        <mat-label>Nome e cognome</mat-label>
+        <input matInput formControlName="clienteNome" required>
+        @if (form.get('clienteNome')?.hasError('required') && form.get('clienteNome')?.touched) {
+          <mat-error>Campo obbligatorio</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Email di contatto</mat-label>
+        <input matInput type="email" formControlName="clienteContatto" required>
+        @if (form.get('clienteContatto')?.hasError('email')) {
+          <mat-error>Email non valida</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Sede</mat-label>
+        <mat-select formControlName="sedeId" required>
+          @for (sede of sedi; track sede.id) {
+            <mat-option [value]="sede.id">{{ sede.nome }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Trattamento</mat-label>
+        <mat-select formControlName="trattamentoId" required>
+          @for (t of trattamentiFiltrati; track t.id) {
+            <mat-option [value]="t.id">{{ t.nome }} ({{ t.durataMinuti }} min)</mat-option>
+          }
+        </mat-select>
+        @if (trattamentiFiltrati.length === 0 && form.get('sedeId')?.value) {
+          <mat-hint>Nessun trattamento disponibile in questa sede</mat-hint>
+        }
+      </mat-form-field>
+
+      <div class="riga-doppia">
+        <mat-form-field appearance="outline">
+          <mat-label>Data</mat-label>
+          <input matInput type="date" formControlName="data" [min]="dataMinima" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Ora</mat-label>
+          <input matInput type="time" formControlName="ora" required>
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Note (opzionale)</mat-label>
+        <textarea matInput formControlName="note" rows="3"></textarea>
+      </mat-form-field>
+
+      <button mat-raised-button color="accent" type="submit" [disabled]="inviando" class="submit-btn">
+        <mat-icon>event_available</mat-icon>
+        {{ inviando ? 'Invio in corso...' : 'Invia richiesta' }}
+      </button>
+    </form>
+  </mat-card>
+</div>
