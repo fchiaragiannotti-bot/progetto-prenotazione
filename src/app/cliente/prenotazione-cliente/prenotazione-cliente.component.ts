@@ -6,6 +6,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -20,17 +21,11 @@ import { Trattamento } from '../../../model/trattamento.model';
   selector: 'app-prenotazione-cliente',
   standalone: true,
   imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    MatCardModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatSelectModule,
-    MatButtonModule,
-    MatIconModule
+    CommonModule, ReactiveFormsModule, MatCardModule, MatFormFieldModule,
+    MatInputModule, MatSelectModule, MatDatepickerModule, MatButtonModule, MatIconModule,
   ],
   templateUrl: './prenotazione-cliente.component.html',
-  styleUrl: './prenotazione-cliente.component.scss'
+  styleUrl: './prenotazione-cliente.component.scss',
 })
 export class PrenotazioneClienteComponent implements OnInit {
   private fb = inject(FormBuilder);
@@ -44,75 +39,153 @@ export class PrenotazioneClienteComponent implements OnInit {
   trattamentiFiltrati: Trattamento[] = [];
   private tuttiTrattamenti: Trattamento[] = [];
 
-  inviando = false;
+  sedeSelezionata: Sede | null = null;
+  orariDisponibili: string[] = [];
+  caricandoOrari = false;
 
-  // data minima selezionabile: oggi
-  dataMinima = new Date().toISOString().split('T')[0];
+  inviando = false;
+  oggi = new Date();
 
   form = this.fb.group({
     clienteNome: ['', Validators.required],
     clienteContatto: ['', [Validators.required, Validators.email]],
     sedeId: ['', Validators.required],
     trattamentoId: [{ value: '', disabled: true }, Validators.required],
-    data: ['', Validators.required],
+    data: [null as Date | null, Validators.required],
     ora: ['', Validators.required],
-    note: ['']
+    note: [''],
   });
 
-  ngOnInit() {
-    this.sediService.getSedi().subscribe(lista => this.sedi = lista);
-    this.trattamentiService.getTrattamenti().subscribe(lista => this.tuttiTrattamenti = lista);
+  filtroGiorni = (data: Date | null): boolean => {
+    if (!data || !this.sedeSelezionata) return true;
+    return this.sedeSelezionata.giorniLavorativi?.includes(data.getDay()) ?? true;
+  };
 
-    // quando cambia la sede, filtra i trattamenti disponibili in quella sede
-    this.form.get('sedeId')!.valueChanges.subscribe(sedeId => {
+  ngOnInit() {
+    this.sediService.getSedi().subscribe((lista) => (this.sedi = lista));
+    this.trattamentiService.getTrattamenti().subscribe((lista) => (this.tuttiTrattamenti = lista));
+
+    this.form.get('sedeId')!.valueChanges.subscribe((sedeId) => {
       const trattamentoCtrl = this.form.get('trattamentoId')!;
+      this.sedeSelezionata = this.sedi.find((s) => s.id === sedeId) ?? null;
+
+      // reset data e ora: cambiando sede cambiano sia i giorni disponibili sia gli orari occupati
+      this.form.patchValue({ data: null, ora: '' }, { emitEvent: false });
+      this.orariDisponibili = [];
+
       if (!sedeId) {
         this.trattamentiFiltrati = [];
         trattamentoCtrl.disable();
         trattamentoCtrl.setValue('');
         return;
       }
-      this.trattamentiFiltrati = this.tuttiTrattamenti.filter(t =>
-        t.sediDisponibili?.includes(sedeId)
+      this.trattamentiFiltrati = this.tuttiTrattamenti.filter((t) =>
+        t.sediDisponibili?.some((id) => id.trim() === sedeId.trim())
       );
       trattamentoCtrl.enable();
       trattamentoCtrl.setValue('');
     });
-  }
-  async onSubmit() {
-  if (this.form.invalid) {
-    this.form.markAllAsTouched();
-    return;
-  }
 
-  const valori = this.form.getRawValue();
-  const dataOra = new Date(`${valori.data}T${valori.ora}`);
-
-  const sedeSelezionata = this.sedi.find(s => s.id === valori.sedeId);
-  if (!sedeSelezionata) {
-    this.snackBar.open('Sede non valida, riprova.', 'OK', { duration: 4000 });
-    return;
-  }
-
-  this.inviando = true;
-  try {
-    await this.prenotazioniService.creaPrenotazione({
-      clienteNome: valori.clienteNome!,
-      clienteContatto: valori.clienteContatto!,
-      sedeNome: sedeSelezionata.nome,
-      trattamentoId: valori.trattamentoId!,
-      dataOra,
-      note: valori.note ?? ''
+    this.form.get('data')!.valueChanges.subscribe((data) => {
+      this.form.patchValue({ ora: '' }, { emitEvent: false });
+      if (data && this.sedeSelezionata) {
+        this.aggiornaOrariDisponibili(data);
+      } else {
+        this.orariDisponibili = [];
+      }
     });
-
-    this.snackBar.open('Richiesta di prenotazione inviata!', 'OK', { duration: 4000 });
-    this.router.navigate(['/cliente']);
-  } catch (errore) {
-    console.error(errore);
-    this.snackBar.open('Errore durante l\'invio, riprova.', 'OK', { duration: 4000 });
-  } finally {
-    this.inviando = false;
   }
+
+  private aggiornaOrariDisponibili(data: Date) {
+    if (!this.sedeSelezionata) return;
+    this.caricandoOrari = true;
+
+    const tuttiGliSlot = this.generaOrari(this.sedeSelezionata.oraInizio, this.sedeSelezionata.oraFine);
+
+    this.prenotazioniService.getPrenotazioniPerSedeEData(this.sedeSelezionata.nome, data)
+      .subscribe((prenotazioniEsistenti) => {
+        const orariOccupati = new Set(
+          prenotazioniEsistenti.map((p) => {
+            const d = p.dataOra.toDate();
+            return `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}`;
+          })
+        );
+
+        let slotLiberi = tuttiGliSlot.filter((slot) => !orariOccupati.has(slot));
+
+        const oraCorrente = new Date();
+        const stessoGiorno = data.toDateString() === oraCorrente.toDateString();
+        if (stessoGiorno) {
+          slotLiberi = slotLiberi.filter((slot) => {
+            const [h, m] = slot.split(':').map(Number);
+            const slotDate = new Date(data);
+            slotDate.setHours(h, m, 0, 0);
+            return slotDate.getTime() > oraCorrente.getTime();
+          });
+        }
+
+        this.orariDisponibili = slotLiberi;
+        this.caricandoOrari = false;
+      });
+  }
+private generaOrari(oraInizio: string, oraFine: string): string[] {
+  const normalizza = (ora: string): [number, number] => {
+    const parti = ora.split(':');
+    const h = Number(parti[0]) || 0;
+    const m = Number(parti[1]) || 0;
+    return [h, m];
+  };
+
+  const [hIn, mIn] = normalizza(oraInizio);
+  const [hFine, mFine] = normalizza(oraFine);
+  const slots: string[] = [];
+  let minutiCorrenti = hIn * 60 + mIn;
+  const minutiFine = hFine * 60 + mFine;
+
+  while (minutiCorrenti < minutiFine) {
+    const h = Math.floor(minutiCorrenti / 60);
+    const m = minutiCorrenti % 60;
+    slots.push(`${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`);
+    minutiCorrenti += 30;
+  }
+  return slots;
 }
 
+  async onSubmit() {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    const valori = this.form.getRawValue();
+    const sedeSelezionata = this.sedi.find((s) => s.id === valori.sedeId);
+    if (!sedeSelezionata) {
+      this.snackBar.open('Sede non valida, riprova.', 'OK', { duration: 4000 });
+      return;
+    }
+
+    const [ore, minuti] = valori.ora!.split(':').map(Number);
+    const dataOra = new Date(valori.data!);
+    dataOra.setHours(ore, minuti, 0, 0);
+
+    this.inviando = true;
+    try {
+      await this.prenotazioniService.creaPrenotazione({
+        clienteNome: valori.clienteNome!,
+        clienteContatto: valori.clienteContatto!,
+        sedeNome: sedeSelezionata.nome,
+        trattamentoId: valori.trattamentoId!,
+        dataOra,
+        note: valori.note ?? '',
+      });
+
+      this.snackBar.open('Richiesta di prenotazione inviata!', 'OK', { duration: 4000 });
+      this.router.navigate(['/cliente']);
+    } catch (errore) {
+      console.error(errore);
+      this.snackBar.open("Errore durante l'invio, riprova.", 'OK', { duration: 4000 });
+    } finally {
+      this.inviando = false;
+    }
+  }
 }
