@@ -3,20 +3,60 @@
     <h2>Prenota un trattamento</h2>
 
     <form [formGroup]="form" (ngSubmit)="onSubmit()">
-
       <mat-form-field appearance="outline">
-        <mat-label>Nome e cognome</mat-label>
-        <input matInput formControlName="clienteNome" required>
-        @if (form.get('clienteNome')?.hasError('required') && form.get('clienteNome')?.touched) {
+        <mat-label>Nome</mat-label>
+        <input matInput formControlName="clienteNome" required />
+        @if (
+          form.get("clienteNome")?.hasError("required") &&
+          form.get("clienteNome")?.touched
+        ) {
           <mat-error>Campo obbligatorio</mat-error>
         }
       </mat-form-field>
-
+      <mat-form-field appearance="outline">
+        <mat-label>Cognome</mat-label>
+        <input matInput formControlName="clienteCognome" required />
+        @if (
+          form.get("clienteCognome")?.hasError("required") &&
+          form.get("clienteCognome")?.touched
+        ) {
+          <mat-error>Campo obbligatorio</mat-error>
+        }
+      </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>Email di contatto</mat-label>
-        <input matInput type="email" formControlName="clienteContatto" required>
-        @if (form.get('clienteContatto')?.hasError('email')) {
+        <input
+          matInput
+          type="email"
+          formControlName="clienteContatto"
+          required
+        />
+        @if (form.get("clienteContatto")?.hasError("email")) {
           <mat-error>Email non valida</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Cellulare</mat-label>
+        <input matInput type="tel" formControlName="cellulare" required />
+        @if (
+          form.get("cellulare")?.hasError("minlength") &&
+          form.get("cellulare")?.touched
+        ) {
+          <mat-error>Il numero deve avere almeno 9 cifre</mat-error>
+        }
+
+        @if (
+          form.get("cellulare")?.hasError("maxlength") &&
+          form.get("cellulare")?.touched
+        ) {
+          <mat-error>Il numero non può avere più di 10 cifre</mat-error>
+        }
+
+        @if (
+          form.get("cellulare")?.hasError("pattern") &&
+          form.get("cellulare")?.touched
+        ) {
+          <mat-error>Il numero deve contenere solo cifre</mat-error>
         }
       </mat-form-field>
 
@@ -33,10 +73,12 @@
         <mat-label>Trattamento</mat-label>
         <mat-select formControlName="trattamentoId" required>
           @for (t of trattamentiFiltrati; track t.id) {
-            <mat-option [value]="t.id">{{ t.nome }} ({{ t.durataMinuti }} min)</mat-option>
+            <mat-option [value]="t.id"
+              >{{ t.nome }} ({{ t.durataMinuti }} min)</mat-option
+            >
           }
         </mat-select>
-        @if (trattamentiFiltrati.length === 0 && form.get('sedeId')?.value) {
+        @if (trattamentiFiltrati.length === 0 && form.get("sedeId")?.value) {
           <mat-hint>Nessun trattamento disponibile in questa sede</mat-hint>
         }
       </mat-form-field>
@@ -44,17 +86,31 @@
       <div class="riga-doppia">
         <mat-form-field appearance="outline">
           <mat-label>Data</mat-label>
-          <input matInput [matDatepicker]="picker" formControlName="data"
-                 [min]="oggi" [matDatepickerFilter]="filtroGiorni"
-                 required readonly (click)="picker.open()"
-                 [disabled]="!form.get('sedeId')?.value">
-          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <input
+            matInput
+            [matDatepicker]="picker"
+            formControlName="data"
+            [min]="oggi"
+            [matDatepickerFilter]="filtroGiorni"
+            required
+            readonly
+            (click)="picker.open()"
+            [disabled]="!form.get('sedeId')?.value"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="picker"
+          ></mat-datepicker-toggle>
           <mat-datepicker #picker></mat-datepicker>
         </mat-form-field>
 
         <mat-form-field appearance="outline">
           <mat-label>Ora</mat-label>
-          <mat-select formControlName="ora" required [disabled]="!form.get('data')?.value">
+          <mat-select
+            formControlName="ora"
+            required
+            [disabled]="!form.get('data')?.value"
+          >
             @for (slot of orariDisponibili; track slot) {
               <mat-option [value]="slot">{{ slot }}</mat-option>
             }
@@ -62,7 +118,11 @@
           @if (caricandoOrari) {
             <mat-hint>Verifica disponibilità...</mat-hint>
           }
-          @if (!caricandoOrari && orariDisponibili.length === 0 && form.get('data')?.value) {
+          @if (
+            !caricandoOrari &&
+            orariDisponibili.length === 0 &&
+            form.get("data")?.value
+          ) {
             <mat-hint>Nessun orario libero in questo giorno</mat-hint>
           }
         </mat-form-field>
@@ -73,9 +133,15 @@
         <textarea matInput formControlName="note" rows="3"></textarea>
       </mat-form-field>
 
-      <button mat-raised-button color="accent" type="submit" [disabled]="inviando" class="submit-btn">
+      <button
+        mat-raised-button
+        color="accent"
+        type="submit"
+        [disabled]="form.invalid || inviando"
+        class="submit-btn"
+      >
         <mat-icon>event_available</mat-icon>
-        {{ inviando ? 'Invio in corso...' : 'Invia richiesta' }}
+        {{ inviando ? "Invio in corso..." : "Invia richiesta" }}
       </button>
     </form>
   </mat-card>

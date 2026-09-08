@@ -2,14 +2,16 @@
 <button mat-icon-button class="menu-toggle" (click)="toggleMenu(); $event.stopPropagation()" [matMenuTriggerFor]="menu">
         <mat-icon>{{ menuOpen ? 'close' : 'menu' }}</mat-icon>
       </button>
+    <div class="toolbar">
+      <span class="chirurgo-iniziali">GR</span>
     <span class="brand">Clinica</span>
 
   <span class="spacer"></span>
 
-  <button mat-raised-button color="accent" routerLink="/prenota" class="cta">
+  <button mat-raised-button color="accent" routerLink="/prenotazione" class="cta">
     Prenota subito
   </button>
-
+</div>
 
   <mat-menu #menu="matMenu">
     <button mat-menu-item routerLink="/trattamenti">

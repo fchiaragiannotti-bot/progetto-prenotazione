@@ -6,69 +6,143 @@
   flex-wrap: wrap;
 }
 
-/* CARD ESTERNE — SOLO QUESTE HANNO BORDO AZZURRO E SFONDO BIANCO */
 .calendar-card,
 .pending-card {
-  flex: 1 1 45%;                 /* affiancate su desktop */
+  top: 2rem;
+  flex: 1 1 45%;
   padding: 20px;
   border-radius: 16px;
-  border: 2px solid #90caf9;     /* bordo azzurrino */
-  background: #ffffff;           /* sfondo bianco */
-  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-  margin: 0 10px;                /* staccate dai bordi laterali */
-  min-width: 300px;              /* per mobile */
+  border: 2px solid #90caf9;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  margin: 0 10px;
+  min-width: 300px;
 }
 
-/* TITOLI */
 h2 {
   color: #1976d2;
   margin-bottom: 20px;
 }
 
-/* CARD INTERNE — NEUTRE */
-.appointment-card {
-  margin-top: 15px;
+.empty-state {
+  color: #757575;
+  font-style: italic;
 }
 
 .appointment-item {
   padding: 16px;
   border-radius: 12px;
   background: #fafafa;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-/* TABELLA */
-.appointment-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 12px;
+.appointment-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 4px;
+
+  .label {
+    font-weight: 600;
+    color: #555;
+    min-width: 60px;
+  }
+
+  .value {
+    color: #333;
+    text-align: right;
+  }
+
+  &:last-of-type {
+    border-bottom: none;
+  }
 }
 
-.appointment-table th {
-  text-align: left;
-  padding: 8px;
-  font-weight: 600;
-  color: #555;
-  border-bottom: 1px solid #ddd;
-}
-
-.appointment-table td {
-  padding: 8px;
-  color: #333;
-}
-
-/* BOTTONI */
 .actions {
   display: flex;
   gap: 10px;
-  margin-top: 10px;
+  margin-top: 12px;
+
+  button {
+    flex: 1;
+  }
 }
 
-/* RESPONSIVE — SU MOBILE LE CARD ESTERNE VANNO UNA SOTTO L’ALTRA */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .calendar-card,
   .pending-card {
     flex: 1 1 100%;
     margin: 10px 0;
   }
+}
+
+@media (max-width: 480px) {
+  .dashboard-container {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .calendar-card,
+  .pending-card {
+    padding: 14px;
+    border-radius: 12px;
+    min-width: 0;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  .appointment-item {
+    padding: 12px;
+  }
+
+  .appointment-row {
+    font-size: 0.92rem;
+  }
+
+  .actions {
+    flex-direction: column;
+
+    button {
+      width: 100%;
+    }
+  }
+}
+.chirurgo-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  margin-bottom: 0 !important;
+
+
+}
+
+.titolo {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+mat-icon {
+  font-size: 26px;
+}
+
+.chip-floating {
+  position: absolute;
+  top: 4rem; 
+  margin-left: -5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 6px 12px;
+  font-size: 14px;
+  white-space: nowrap;
 }

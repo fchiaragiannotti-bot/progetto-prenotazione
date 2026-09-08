@@ -1,79 +1,119 @@
 <div class="dashboard-container">
 
-  <!-- APPUNTAMENTI CONFERMATI -->
+<mat-toolbar color="primary" class="chirurgo-toolbar">
+  <span class="titolo">Dashboard Chirurgo</span>
+  <span class="spacer"></span>
+
+  <div class="icon-wrapper">
+    <button
+      mat-icon-button
+      (mouseenter)="chipCalendario = true"
+      (mouseleave)="chipCalendario = false"
+       (click)="vaialCalendario()"
+    >
+      <mat-icon>event</mat-icon>
+    </button>
+
+    @if (chipCalendario) {
+      <mat-chip class="chip-floating" color="primary" selected>
+        Visualizza calendario appuntamenti
+      </mat-chip>
+    }
+  </div>
+
+  <div class="icon-wrapper">
+    <button
+      mat-icon-button
+      (mouseenter)="chipSedi = true"
+      (mouseleave)="chipSedi = false"
+      (click)="vaialleSedi()"
+    >
+      <mat-icon>place</mat-icon>
+    </button>
+
+    @if (chipSedi) {
+      <mat-chip class="chip-floating" color="primary" selected>
+        Visualizza o modifica sedi
+      </mat-chip>
+    }
+  </div>
+</mat-toolbar>
+
+
   <mat-card class="calendar-card">
     <h2>Appuntamenti Confermati</h2>
 
     <div *ngIf="accettate.length === 0">
-      <p>Nessun appuntamento confermato.</p>
+      <p class="empty-state">Nessun appuntamento confermato.</p>
     </div>
 
-    <div *ngFor="let p of accettate" class="appointment-card">
-      <mat-card class="appointment-item">
-
-        <table class="appointment-table">
-          <thead>
-            <tr>
-              <th>Nome</th>
-              <th>Data</th>
-              <th>Ora</th>
-              <th>Sede</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr>
-              <td>{{ p.clienteNome }}</td>
-              <td>{{ p.dataOra.toDate() | date:'dd.MM.yyyy' }}</td>
-              <td>{{ p.dataOra.toDate() | date:'HH:mm' }}</td>
-              <td>{{ p.sedeNome }}</td>
-            </tr>
-          </tbody>
-        </table>
-
-      </mat-card>
+    <div *ngFor="let p of accettate" class="appointment-item">
+      <div class="appointment-row">
+        <span class="label">Nome</span>
+        <span class="value">{{ p.clienteNome }}</span>
+      </div>
+        <div class="appointment-row">
+        <span class="label">Cognome</span>
+        <span class="value">{{ p.clienteCognome }}</span>
+      </div>
+        <div class="appointment-row">
+        <span class="label">Cellulare</span>
+        <span class="value">{{ p.cellulare }}</span>
+      </div>
+      <div class="appointment-row">
+        <span class="label">Data</span>
+        <span class="value">{{ p.dataOra.toDate() | date:'dd.MM.yyyy' }}</span>
+      </div>
+      <div class="appointment-row">
+        <span class="label">Ora</span>
+        <span class="value">{{ p.dataOra.toDate() | date:'HH:mm' }}</span>
+      </div>
+      <div class="appointment-row">
+        <span class="label">Sede</span>
+        <span class="value">{{ p.sedeNome }}</span>
+      </div>
     </div>
   </mat-card>
 
-  <!-- RICHIESTE IN ATTESA -->
   <mat-card class="pending-card">
     <h2>Richieste in Attesa</h2>
 
     <div *ngIf="inAttesa.length === 0">
-      <p>Nessuna richiesta in attesa.</p>
+      <p class="empty-state">Nessuna richiesta in attesa.</p>
     </div>
 
-    <div *ngFor="let p of inAttesa" class="appointment-card">
-      <mat-card class="appointment-item">
+    <div *ngFor="let p of inAttesa" class="appointment-item">
+      <div class="appointment-row">
+        <span class="label">Nome</span>
+        <span class="value">{{ p.clienteNome }}</span>
+      </div>
+        <div class="appointment-row">
+        <span class="label">Cognome</span>
+        <span class="value">{{ p.clienteCognome }}</span>
+      </div>
+        <div class="appointment-row">
+        <span class="label">Cellulare</span>
+        <span class="value">{{ p.cellulare }}</span>
+      </div>
+      <div class="appointment-row">
+        <span class="label">Data</span>
+        <span class="value">{{ p.dataOra.toDate() | date:'dd.MM.yyyy' }}</span>
+      </div>
+      <div class="appointment-row">
+        <span class="label">Ora</span>
+        <span class="value">{{ p.dataOra.toDate() | date:'HH:mm' }}</span>
+      </div>
+      <div class="appointment-row">
+        <span class="label">Sede</span>
+        <span class="value">{{ p.sedeNome }}</span>
+      </div>
 
-        <table class="appointment-table">
-          <thead>
-            <tr>
-              <th>Nome</th>
-              <th>Data</th>
-              <th>Ora</th>
-              <th>Sede</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr>
-              <td>{{ p.clienteNome }}</td>
-              <td>{{ p.dataOra.toDate() | date:'dd.MM.yyyy' }}</td>
-              <td>{{ p.dataOra.toDate() | date:'HH:mm' }}</td>
-              <td>{{ p.sedeId }}</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="actions">
-          <button mat-raised-button color="primary" (click)="accetta(p.id)">Accetta</button>
-          <button mat-raised-button color="warn" (click)="rifiuta(p.id)">Rifiuta</button>
-          <button mat-stroked-button color="accent">In Attesa</button>
-        </div>
-
-      </mat-card>
+      <div class="actions">
+        <button mat-raised-button color="primary" (click)="accetta(p.id)">Accetta</button>
+        <button mat-raised-button color="warn" (click)="rifiuta(p.id)">Rifiuta</button>
+      </div>
     </div>
   </mat-card>
 
 </div>
+

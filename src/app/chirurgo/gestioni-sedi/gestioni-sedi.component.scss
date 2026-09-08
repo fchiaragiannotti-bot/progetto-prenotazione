@@ -1,0 +1,126 @@
+.sedi-container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.sedi-form-card,
+.sedi-list-card {
+  flex: 1 1 45%;
+  min-width: 320px;
+  padding: 20px;
+  border-radius: 16px;
+  border: 2px solid #90caf9;
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  color: #1976d2;
+  margin-bottom: 16px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.riga-doppia {
+  display: flex;
+  gap: 12px;
+
+  mat-form-field {
+    flex: 1;
+  }
+}
+
+.giorni-lavorativi {
+  margin: 8px 0 16px;
+
+  .giorni-label {
+    display: block;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 8px;
+  }
+
+  .giorni-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.empty-state {
+  color: #757575;
+  font-style: italic;
+}
+
+.sede-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 12px;
+  background: #fafafa;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  margin-bottom: 12px;
+}
+
+.sede-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.92rem;
+  color: #333;
+
+  strong {
+    font-size: 1.05rem;
+    color: #1976d2;
+  }
+
+  .pausa {
+    color: #757575;
+  }
+}
+
+.sede-actions {
+  display: flex;
+  gap: 4px;
+}
+
+@media (max-width: 768px) {
+  .sedi-form-card,
+  .sedi-list-card {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .riga-doppia {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .sede-item {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sede-actions {
+    align-self: flex-end;
+  }
+}

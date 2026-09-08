@@ -21,7 +21,7 @@ export class DashboardClienteComponent implements OnInit {
   private elementRef = inject(ElementRef);
 
   menuOpen = false;
-  clienteNome = 'Francesca'; // TODO: prendilo da Auth/Firestore
+  clienteNome = 'Francesca'; 
   prenotazioni: Prenotazione[] = [];
 
   ngOnInit() {

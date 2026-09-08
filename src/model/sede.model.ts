@@ -5,4 +5,6 @@ export interface Sede {
   giorniLavorativi: number[]; 
   oraInizio: string;          
   oraFine: string;
+  pausaInizio: string;
+  pausaFine: string;
 }

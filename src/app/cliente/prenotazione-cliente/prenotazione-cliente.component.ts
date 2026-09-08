@@ -21,8 +21,15 @@ import { Trattamento } from '../../../model/trattamento.model';
   selector: 'app-prenotazione-cliente',
   standalone: true,
   imports: [
-    CommonModule, ReactiveFormsModule, MatCardModule, MatFormFieldModule,
-    MatInputModule, MatSelectModule, MatDatepickerModule, MatButtonModule, MatIconModule,
+    CommonModule,
+    ReactiveFormsModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatDatepickerModule,
+    MatButtonModule,
+    MatIconModule,
   ],
   templateUrl: './prenotazione-cliente.component.html',
   styleUrl: './prenotazione-cliente.component.scss',
@@ -48,7 +55,17 @@ export class PrenotazioneClienteComponent implements OnInit {
 
   form = this.fb.group({
     clienteNome: ['', Validators.required],
+    clienteCognome: ['', Validators.required],
     clienteContatto: ['', [Validators.required, Validators.email]],
+    cellulare: [
+      '',
+      [
+        Validators.required,
+        Validators.pattern(/^[0-9]+$/),
+        Validators.minLength(9),
+        Validators.maxLength(10),
+      ],
+    ],
     sedeId: ['', Validators.required],
     trattamentoId: [{ value: '', disabled: true }, Validators.required],
     data: [null as Date | null, Validators.required],
@@ -58,18 +75,21 @@ export class PrenotazioneClienteComponent implements OnInit {
 
   filtroGiorni = (data: Date | null): boolean => {
     if (!data || !this.sedeSelezionata) return true;
-    return this.sedeSelezionata.giorniLavorativi?.includes(data.getDay()) ?? true;
+    return (
+      this.sedeSelezionata.giorniLavorativi?.includes(data.getDay()) ?? true
+    );
   };
 
   ngOnInit() {
     this.sediService.getSedi().subscribe((lista) => (this.sedi = lista));
-    this.trattamentiService.getTrattamenti().subscribe((lista) => (this.tuttiTrattamenti = lista));
+    this.trattamentiService
+      .getTrattamenti()
+      .subscribe((lista) => (this.tuttiTrattamenti = lista));
 
     this.form.get('sedeId')!.valueChanges.subscribe((sedeId) => {
       const trattamentoCtrl = this.form.get('trattamentoId')!;
       this.sedeSelezionata = this.sedi.find((s) => s.id === sedeId) ?? null;
 
-      // reset data e ora: cambiando sede cambiano sia i giorni disponibili sia gli orari occupati
       this.form.patchValue({ data: null, ora: '' }, { emitEvent: false });
       this.orariDisponibili = [];
 
@@ -80,7 +100,7 @@ export class PrenotazioneClienteComponent implements OnInit {
         return;
       }
       this.trattamentiFiltrati = this.tuttiTrattamenti.filter((t) =>
-        t.sediDisponibili?.some((id) => id.trim() === sedeId.trim())
+        t.sediDisponibili?.some((id) => id.trim() === sedeId.trim()),
       );
       trattamentoCtrl.enable();
       trattamentoCtrl.setValue('');
@@ -100,56 +120,106 @@ export class PrenotazioneClienteComponent implements OnInit {
     if (!this.sedeSelezionata) return;
     this.caricandoOrari = true;
 
-    const tuttiGliSlot = this.generaOrari(this.sedeSelezionata.oraInizio, this.sedeSelezionata.oraFine);
+    const tuttiGliSlot = this.generaOrari(
+      this.sedeSelezionata.oraInizio,
+      this.sedeSelezionata.oraFine,
+      this.sedeSelezionata.pausaInizio,
+      this.sedeSelezionata.pausaFine,
+    );
 
-    this.prenotazioniService.getPrenotazioniPerSedeEData(this.sedeSelezionata.nome, data)
-      .subscribe((prenotazioniEsistenti) => {
-        const orariOccupati = new Set(
-          prenotazioniEsistenti.map((p) => {
-            const d = p.dataOra.toDate();
-            return `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}`;
-          })
-        );
+    this.prenotazioniService
+      .getPrenotazioniPerSedeEData(this.sedeSelezionata.nome, data)
+      .subscribe({
+        next: (prenotazioniEsistenti) => {
+          const orariOccupati = new Set(
+            prenotazioniEsistenti.map((p) => {
+              const d = p.dataOra.toDate();
+              return `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}`;
+            }),
+          );
 
-        let slotLiberi = tuttiGliSlot.filter((slot) => !orariOccupati.has(slot));
+          let slotLiberi = tuttiGliSlot.filter(
+            (slot) => !orariOccupati.has(slot),
+          );
 
-        const oraCorrente = new Date();
-        const stessoGiorno = data.toDateString() === oraCorrente.toDateString();
-        if (stessoGiorno) {
-          slotLiberi = slotLiberi.filter((slot) => {
-            const [h, m] = slot.split(':').map(Number);
-            const slotDate = new Date(data);
-            slotDate.setHours(h, m, 0, 0);
-            return slotDate.getTime() > oraCorrente.getTime();
-          });
-        }
+          const oraCorrente = new Date();
+          const stessoGiorno =
+            data.toDateString() === oraCorrente.toDateString();
+          if (stessoGiorno) {
+            slotLiberi = slotLiberi.filter((slot) => {
+              const [h, m] = slot.split(':').map(Number);
+              const slotDate = new Date(data);
+              slotDate.setHours(h, m, 0, 0);
+              return slotDate.getTime() > oraCorrente.getTime();
+            });
+          }
 
-        this.orariDisponibili = slotLiberi;
-        this.caricandoOrari = false;
+          this.orariDisponibili = slotLiberi;
+          this.caricandoOrari = false;
+        },
+        error: (err) => {
+          console.error('Errore nel recupero disponibilità:', err);
+          this.orariDisponibili = [];
+          this.caricandoOrari = false;
+          this.snackBar.open(
+            'Errore nel calcolo degli orari disponibili. Riprova tra poco.',
+            'OK',
+            { duration: 4000 },
+          );
+        },
       });
   }
-private generaOrari(oraInizio: string, oraFine: string): string[] {
-  const normalizza = (ora: string): [number, number] => {
-    const parti = ora.split(':');
-    const h = Number(parti[0]) || 0;
-    const m = Number(parti[1]) || 0;
-    return [h, m];
-  };
 
-  const [hIn, mIn] = normalizza(oraInizio);
-  const [hFine, mFine] = normalizza(oraFine);
-  const slots: string[] = [];
-  let minutiCorrenti = hIn * 60 + mIn;
-  const minutiFine = hFine * 60 + mFine;
+  private generaOrari(
+    oraInizio: string,
+    oraFine: string,
+    pausaInizio?: string,
+    pausaFine?: string,
+  ): string[] {
+    const normalizza = (ora: string): [number, number] => {
+      const parti = ora.split(':');
+      const h = Number(parti[0]) || 0;
+      const m = Number(parti[1]) || 0;
+      return [h, m];
+    };
 
-  while (minutiCorrenti < minutiFine) {
-    const h = Math.floor(minutiCorrenti / 60);
-    const m = minutiCorrenti % 60;
-    slots.push(`${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`);
-    minutiCorrenti += 30;
+    const [hIn, mIn] = normalizza(oraInizio);
+    const [hFine, mFine] = normalizza(oraFine);
+    const minutiInizio = hIn * 60 + mIn;
+    const minutiFine = hFine * 60 + mFine;
+
+    let minutiPausaInizio: number | null = null;
+    let minutiPausaFine: number | null = null;
+    if (pausaInizio && pausaFine) {
+      const [hPIn, mPIn] = normalizza(pausaInizio);
+      const [hPFine, mPFine] = normalizza(pausaFine);
+      minutiPausaInizio = hPIn * 60 + mPIn;
+      minutiPausaFine = hPFine * 60 + mPFine;
+    }
+
+    const slots: string[] = [];
+    let minutiCorrenti = minutiInizio;
+
+    while (minutiCorrenti < minutiFine) {
+      const inPausa =
+        minutiPausaInizio !== null &&
+        minutiPausaFine !== null &&
+        minutiCorrenti >= minutiPausaInizio &&
+        minutiCorrenti < minutiPausaFine;
+
+      if (!inPausa) {
+        const h = Math.floor(minutiCorrenti / 60);
+        const m = minutiCorrenti % 60;
+        slots.push(
+          `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`,
+        );
+      }
+
+      minutiCorrenti += 30;
+    }
+
+    return slots;
   }
-  return slots;
-}
 
   async onSubmit() {
     if (this.form.invalid) {
@@ -172,18 +242,24 @@ private generaOrari(oraInizio: string, oraFine: string): string[] {
     try {
       await this.prenotazioniService.creaPrenotazione({
         clienteNome: valori.clienteNome!,
+        clienteCognome: valori.clienteCognome!,
         clienteContatto: valori.clienteContatto!,
+        cellulare: valori.cellulare!,
         sedeNome: sedeSelezionata.nome,
         trattamentoId: valori.trattamentoId!,
         dataOra,
         note: valori.note ?? '',
       });
 
-      this.snackBar.open('Richiesta di prenotazione inviata!', 'OK', { duration: 4000 });
+      this.snackBar.open('Richiesta di prenotazione inviata!', 'OK', {
+        duration: 4000,
+      });
       this.router.navigate(['/cliente']);
     } catch (errore) {
       console.error(errore);
-      this.snackBar.open("Errore durante l'invio, riprova.", 'OK', { duration: 4000 });
+      this.snackBar.open("Errore durante l'invio, riprova.", 'OK', {
+        duration: 4000,
+      });
     } finally {
       this.inviando = false;
     }

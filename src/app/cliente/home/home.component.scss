@@ -4,11 +4,22 @@
   position: sticky;
   top: 0;
   z-index: 950;
-
+  .toolbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    width: 100%;
+  }
+  .chirurgo-iniziali {
+    display: flex;
+    align-items: center;
+  }
   .brand {
     font-size: 1.3rem;
     font-weight: 600;
-    margin-left: 8px;
+    margin-left: 35%;
+    display: flex;
+    align-items: center;
   }
 
   .spacer {
@@ -25,4 +36,9 @@
   max-width: 900px;
   margin: 0 auto;
 }
-
+@media (max-width: 900px) {
+  .home-toolbar{
+  .brand {
+    margin-left: 20%;
+  }}
+}

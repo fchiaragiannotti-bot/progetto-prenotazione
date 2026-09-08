@@ -1,5 +1,8 @@
 import { Injectable, inject } from '@angular/core';
-import { Firestore, collection, collectionData, CollectionReference } from '@angular/fire/firestore';
+import {
+  Firestore, collection, collectionData, doc, addDoc, updateDoc, deleteDoc,
+  CollectionReference
+} from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
 import { Sede } from '../model/sede.model';
 
@@ -10,5 +13,17 @@ export class SediService {
 
   getSedi(): Observable<Sede[]> {
     return collectionData(this.sediRef, { idField: 'id' });
+  }
+
+  creaSede(sede: Omit<Sede, 'id'>) {
+    return addDoc(this.sediRef, sede);
+  }
+
+  aggiornaSede(id: string, sede: Partial<Sede>) {
+    return updateDoc(doc(this.sediRef, id), sede);
+  }
+
+  eliminaSede(id: string) {
+    return deleteDoc(doc(this.sediRef, id));
   }
 }

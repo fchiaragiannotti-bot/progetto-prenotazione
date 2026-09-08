@@ -1,0 +1,96 @@
+<div class="sedi-container">
+
+  <!-- FORM CREA/MODIFICA -->
+  <mat-card class="sedi-form-card">
+    <h2>{{ modalitaModifica ? 'Modifica sede' : 'Nuova sede' }}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline">
+        <mat-label>Nome sede</mat-label>
+        <input matInput formControlName="nome" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Indirizzo</mat-label>
+        <input matInput formControlName="indirizzo" required>
+      </mat-form-field>
+
+      <div class="giorni-lavorativi" formArrayName="giorniLavorativi">
+        <span class="giorni-label">Giorni lavorativi</span>
+        <div class="giorni-grid">
+          @for (giorno of giorniSettimana; track giorno.valore; let i = $index) {
+            <mat-checkbox [formControlName]="i">{{ giorno.etichetta }}</mat-checkbox>
+          }
+        </div>
+      </div>
+
+      <div class="riga-doppia">
+        <mat-form-field appearance="outline">
+          <mat-label>Apertura</mat-label>
+          <input matInput type="time" formControlName="oraInizio" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Chiusura</mat-label>
+          <input matInput type="time" formControlName="oraFine" required>
+        </mat-form-field>
+      </div>
+
+      <div class="riga-doppia">
+        <mat-form-field appearance="outline">
+          <mat-label>Inizio pausa (opzionale)</mat-label>
+          <input matInput type="time" formControlName="pausaInizio">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Fine pausa (opzionale)</mat-label>
+          <input matInput type="time" formControlName="pausaFine">
+        </mat-form-field>
+      </div>
+
+      <div class="form-actions">
+        <button mat-raised-button color="accent" type="submit" [disabled]="salvando">
+          <mat-icon>{{ modalitaModifica ? 'save' : 'add' }}</mat-icon>
+          {{ modalitaModifica ? 'Salva modifiche' : 'Crea sede' }}
+        </button>
+
+        @if (modalitaModifica) {
+          <button mat-stroked-button type="button" (click)="annullaModifica()">
+            Annulla
+          </button>
+        }
+      </div>
+    </form>
+  </mat-card>
+
+  <!-- ELENCO SEDI ESISTENTI -->
+  <mat-card class="sedi-list-card">
+    <h2>Sedi esistenti</h2>
+
+    @if (sedi.length === 0) {
+      <p class="empty-state">Nessuna sede ancora creata.</p>
+    }
+
+    @for (sede of sedi; track sede.id) {
+      <div class="sede-item">
+        <div class="sede-info">
+          <strong>{{ sede.nome }}</strong>
+          <span>{{ sede.indirizzo }}</span>
+          <span>{{ sede.oraInizio }} - {{ sede.oraFine }}</span>
+          @if (sede.pausaInizio && sede.pausaFine) {
+            <span class="pausa">Pausa: {{ sede.pausaInizio }} - {{ sede.pausaFine }}</span>
+          }
+        </div>
+        <div class="sede-actions">
+          <button mat-icon-button color="primary" (click)="modifica(sede)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="elimina(sede)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    }
+  </mat-card>
+
+</div>
