@@ -1,3 +1,100 @@
+<app-chirurgo-toolbar [isCalendario]="isCalendario"></app-chirurgo-toolbar>
 <div class="calendario-container">
-  <full-calendar [options]="calendarOptions"></full-calendar>
+
+  <div class="calendario-header">
+
+    <div class="navigazione">
+
+      <button
+        type="button"
+        (click)="previous()">
+        ‹
+      </button>
+
+      <button
+        type="button"
+        (click)="today()">
+        Oggi
+      </button>
+
+      <button
+        type="button"
+        (click)="next()">
+        ›
+      </button>
+
+    </div>
+
+    <div class="titolo">
+      {{ viewDate | date:'EEEE d MMMM yyyy' }}
+    </div>
+
+    <div class="vista">
+
+      <button
+        type="button"
+        [class.active]="view === CalendarView.Day"
+        (click)="view = CalendarView.Day">
+        Giorno
+      </button>
+
+      <button
+        type="button"
+        [class.active]="view === CalendarView.Week"
+        (click)="view = CalendarView.Week">
+        Settimana
+      </button>
+
+      <button
+        type="button"
+        [class.active]="view === CalendarView.Month"
+        (click)="view = CalendarView.Month">
+        Mese
+      </button>
+
+    </div>
+
+  </div>
+
+
+  @if (view === CalendarView.Week) {
+
+    <mwl-calendar-week-view
+      [viewDate]="viewDate"
+      [events]="events"
+      [weekStartsOn]="1"
+      [dayStartHour]="8"
+      [dayEndHour]="20"
+      [hourSegments]="2"
+      (eventClicked)="onEventClick($event.event)">
+    </mwl-calendar-week-view>
+
+  }
+
+
+  @if (view === CalendarView.Day) {
+
+    <mwl-calendar-day-view
+      [viewDate]="viewDate"
+      [events]="events"
+      [dayStartHour]="8"
+      [dayEndHour]="20"
+      [hourSegments]="2"
+      (eventClicked)="onEventClick($event.event)">
+    </mwl-calendar-day-view>
+
+  }
+
+
+  @if (view === CalendarView.Month) {
+
+    <mwl-calendar-month-view
+      [viewDate]="viewDate"
+      [events]="events"
+      [weekStartsOn]="1"
+      (eventClicked)="onEventClick($event.event)">
+    </mwl-calendar-month-view>
+
+  }
+
 </div>

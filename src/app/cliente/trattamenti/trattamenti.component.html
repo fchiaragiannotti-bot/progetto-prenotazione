@@ -1,0 +1,32 @@
+<app-cliente-toolbar [isHome]="false" [isSedi]="false"></app-cliente-toolbar>
+
+<div class="trattamenti-container">
+  <div class="page-header">
+    <h2 class="title">Trattamenti disponibili</h2>
+    <p class="subtitle">Scegli il trattamento che desideri prenotare</p>
+  </div>
+
+  <div class="trattamenti-grid">
+    <div class="trattamento-card" *ngFor="let t of trattamenti">
+      <div class="trattamento-accent"></div>
+
+      <div class="trattamento-header">
+        <span class="icon-badge">
+          <mat-icon>medical_services</mat-icon>
+        </span>
+        <h3>{{ t.nome }}</h3>
+      </div>
+
+      <p class="descrizione">
+        {{ t.descrizione }}
+      </p>
+
+      <button mat-raised-button color="primary"
+              class="cta-btn"
+              [routerLink]="['/trattamento', t.id]">
+        Visualizza dettagli
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

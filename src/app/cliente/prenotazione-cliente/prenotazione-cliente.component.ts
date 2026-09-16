@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -41,12 +41,13 @@ export class PrenotazioneClienteComponent implements OnInit {
   private prenotazioniService = inject(PrenotazioniService);
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);
-
+ private route=inject(ActivatedRoute)
   sedi: Sede[] = [];
   trattamentiFiltrati: Trattamento[] = [];
   private tuttiTrattamenti: Trattamento[] = [];
 
-  sedeSelezionata: Sede | null = null;
+  sedeSelezionata?: Sede | null;
+
   orariDisponibili: string[] = [];
   caricandoOrari = false;
 
@@ -80,41 +81,64 @@ export class PrenotazioneClienteComponent implements OnInit {
     );
   };
 
-  ngOnInit() {
-    this.sediService.getSedi().subscribe((lista) => (this.sedi = lista));
-    this.trattamentiService
-      .getTrattamenti()
-      .subscribe((lista) => (this.tuttiTrattamenti = lista));
+ngOnInit() {
+  const id = this.route.snapshot.paramMap.get('id');
 
-    this.form.get('sedeId')!.valueChanges.subscribe((sedeId) => {
-      const trattamentoCtrl = this.form.get('trattamentoId')!;
-      this.sedeSelezionata = this.sedi.find((s) => s.id === sedeId) ?? null;
+  this.sediService.getSedi().subscribe(lista => this.sedi = lista);
 
-      this.form.patchValue({ data: null, ora: '' }, { emitEvent: false });
-      this.orariDisponibili = [];
+  this.trattamentiService.getTrattamenti().subscribe(lista => {
+    this.tuttiTrattamenti = lista;
 
-      if (!sedeId) {
-        this.trattamentiFiltrati = [];
-        trattamentoCtrl.disable();
-        trattamentoCtrl.setValue('');
-        return;
-      }
-      this.trattamentiFiltrati = this.tuttiTrattamenti.filter((t) =>
-        t.sediDisponibili?.some((id) => id.trim() === sedeId.trim()),
-      );
-      trattamentoCtrl.enable();
+    if (id) {
+      this.sediService.getSedeById(id).subscribe(sede => {
+        if (!sede) return;
+
+        this.sedeSelezionata = sede;
+
+        this.form.patchValue({ sedeId: sede.id });
+
+        this.trattamentiFiltrati = this.tuttiTrattamenti.filter(t =>
+          t.sediDisponibili?.includes(sede.id)
+        );
+
+        this.form.get('trattamentoId')!.enable();
+      });
+    }
+  });
+
+  this.form.get('sedeId')!.valueChanges.subscribe(sedeId => {
+    const trattamentoCtrl = this.form.get('trattamentoId')!;
+    this.sedeSelezionata = this.sedi.find(s => s.id === sedeId) ?? null;
+
+    this.form.patchValue({ data: null, ora: '' }, { emitEvent: false });
+    this.orariDisponibili = [];
+
+    if (!sedeId) {
+      this.trattamentiFiltrati = [];
+      trattamentoCtrl.disable();
       trattamentoCtrl.setValue('');
-    });
+      return;
+    }
 
-    this.form.get('data')!.valueChanges.subscribe((data) => {
-      this.form.patchValue({ ora: '' }, { emitEvent: false });
-      if (data && this.sedeSelezionata) {
-        this.aggiornaOrariDisponibili(data);
-      } else {
-        this.orariDisponibili = [];
-      }
-    });
-  }
+    this.trattamentiFiltrati = this.tuttiTrattamenti.filter(t =>
+      t.sediDisponibili?.includes(sedeId)
+    );
+
+    trattamentoCtrl.enable();
+    trattamentoCtrl.setValue('');
+  });
+
+  this.form.get('data')!.valueChanges.subscribe(data => {
+    this.form.patchValue({ ora: '' }, { emitEvent: false });
+    if (data && this.sedeSelezionata) {
+      this.aggiornaOrariDisponibili(data);
+    } else {
+      this.orariDisponibili = [];
+    }
+  });
+}
+
+
 
   private aggiornaOrariDisponibili(data: Date) {
     if (!this.sedeSelezionata) return;

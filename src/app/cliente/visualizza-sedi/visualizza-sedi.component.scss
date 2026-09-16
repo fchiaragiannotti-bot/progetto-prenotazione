@@ -1,0 +1,134 @@
+.sedi-container {
+  padding: 32px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 32px;
+
+  .title {
+    color: #0d47a1;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    color: #757575;
+    font-size: 0.95rem;
+  }
+}
+
+.sedi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.sede-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px 20px 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(25, 118, 210, 0.18);
+  }
+}
+
+.sede-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #1976d2, #26c6da);
+}
+
+.sede-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+
+  h3 {
+    margin: 0;
+    color: #1a1a1a;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+}
+
+.icon-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+
+  mat-icon {
+    color: #1976d2;
+    font-size: 22px;
+  }
+}
+
+.indirizzo {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: #616161;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin-bottom: 20px;
+
+  .mini-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: #9e9e9e;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+}
+
+.cta-btn {
+  width: 100%;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 600;
+
+  mat-icon {
+    font-size: 18px;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover mat-icon {
+    transform: translateX(3px);
+  }
+}
+
+@media (max-width: 480px) {
+  .sedi-container {
+    padding: 20px 14px;
+  }
+
+  .page-header .title {
+    font-size: 1.4rem;
+  }
+
+  .sedi-grid {
+    grid-template-columns: 1fr;
+  }
+}

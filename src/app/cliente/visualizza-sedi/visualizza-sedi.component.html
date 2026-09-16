@@ -1,0 +1,31 @@
+<app-cliente-toolbar [isHome]="false" [isSedi]="false"></app-cliente-toolbar>
+
+<div class="sedi-container">
+  <div class="page-header">
+    <h2 class="title">Sedi disponibili</h2>
+    <p class="subtitle">Scegli la sede più comoda per la tua visita</p>
+  </div>
+
+  <div class="sedi-grid">
+    <div class="sede-card" *ngFor="let sede of sedi">
+      <div class="sede-accent"></div>
+
+      <div class="sede-header">
+        <span class="icon-badge">
+          <mat-icon>place</mat-icon>
+        </span>
+        <h3>{{ sede.nome }}</h3>
+      </div>
+
+      <p class="indirizzo">
+        <mat-icon class="mini-icon">location_on</mat-icon>
+        {{ sede.indirizzo }}
+      </p>
+
+      <button mat-raised-button color="primary" class="cta-btn" [routerLink]="['/sedi', sede.id]">
+        Visualizza dettagli
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

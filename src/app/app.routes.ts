@@ -8,6 +8,9 @@ import { chirurgoGuard } from './guards/chirurgo.guard';
 import { HomeComponent } from './cliente/home/home.component';
 import { GestioniSediComponent } from './chirurgo/gestioni-sedi/gestioni-sedi.component';
 import { CalendarioChirurgoComponent } from './chirurgo/calendario-chirurgo/calendario-chirurgo.component';
+import { VisualizzaSediComponent } from './cliente/visualizza-sedi/visualizza-sedi.component';
+import { SedeDettaglioComponent } from './cliente/sede-dettaglio/sede-dettaglio.component';
+import { TrattamentiComponent } from './cliente/trattamenti/trattamenti.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent, pathMatch: 'full' },
@@ -15,6 +18,10 @@ export const routes: Routes = [
   { path: 'cliente', component: DashboardClienteComponent },
   { path: 'registrazione-cliente', component: RegistrazioneClienteComponent },
   { path: 'prenotazione', component: PrenotazioneClienteComponent },
+  { path: 'prenotazione/:id', component: PrenotazioneClienteComponent },
+  { path: 'trattamenti', component: TrattamentiComponent },
+  { path: 'visualizzaSedi', component: VisualizzaSediComponent },
+  { path: 'sedi/:id',component: SedeDettaglioComponent},
 
   {
     path: 'chirurgo',
@@ -22,11 +29,13 @@ export const routes: Routes = [
     children: [
       { path: '', component: DashboardChirurgoComponent },
       { path: 'sedi', component: GestioniSediComponent },
-      { path: 'calendario', component: CalendarioChirurgoComponent },
+      { path: 'calendario', component: CalendarioChirurgoComponent  },
     ],
   },
 
   { path: 'login', component: LoginComponent },
 
-  { path: '**', redirectTo: 'cliente' },
+ 
+
 ];
+

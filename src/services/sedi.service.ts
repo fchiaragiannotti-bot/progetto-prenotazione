@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import {
   Firestore, collection, collectionData, doc, addDoc, updateDoc, deleteDoc,
-  CollectionReference
+  CollectionReference, docData
 } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
 import { Sede } from '../model/sede.model';
@@ -26,4 +26,9 @@ export class SediService {
   eliminaSede(id: string) {
     return deleteDoc(doc(this.sediRef, id));
   }
+    getSedeById(id: string): Observable<Sede | undefined> {
+    const sedeDoc = doc(this.firestore, `sedi/${id}`);
+    return docData(sedeDoc, { idField: 'id' }) as Observable<Sede | undefined>;
+  }
+
 }

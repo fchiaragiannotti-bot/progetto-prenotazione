@@ -1,0 +1,25 @@
+<section class="video-carousel-section">
+  <h2>Le storie dei nostri pazienti</h2>
+
+  <div class="carousel-wrapper">
+    <button class="nav-btn prev" (click)="scroll(-1)" aria-label="Video precedente">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+
+    <div class="carousel-track" #track>
+      <div class="video-slide" *ngFor="let v of video">
+        <video [poster]="v.poster" controls preload="metadata" playsinline>
+          <source [src]="v.videoUrl" type="video/mp4" />
+        </video>
+        <div class="slide-caption">
+          <span class="nome">{{ v.clienteNome }}</span>
+          <span class="trattamento" *ngIf="v.trattamento">{{ v.trattamento }}</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="nav-btn next" (click)="scroll(1)" aria-label="Video successivo">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+  </div>
+</section>

@@ -1,0 +1,76 @@
+.video-carousel-section h2 {
+  color: #1976d2;
+  margin-bottom: 16px;
+}
+
+.carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 4px 4px 16px;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #90caf9;
+    border-radius: 4px;
+  }
+}
+
+.video-slide {
+  flex: 0 0 260px;
+  scroll-snap-align: start;
+
+  video {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: 16px;
+    background: #000;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .slide-caption {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+
+    .nome {
+      font-weight: 600;
+    }
+    .trattamento {
+      font-size: 0.8rem;
+      color: #757575;
+    }
+  }
+}
+
+.nav-btn {
+  border: none;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .nav-btn {
+    display: none; 
+  }
+}

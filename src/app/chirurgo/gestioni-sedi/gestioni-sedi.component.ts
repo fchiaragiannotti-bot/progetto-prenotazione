@@ -13,14 +13,16 @@ import { SediService } from '../../../services/sedi.service';
 import { Sede } from '../../../model/sede.model';
 
 import { Firestore, collection, collectionData, doc, updateDoc, arrayUnion, addDoc } from '@angular/fire/firestore';
+import { ChirurgoToolbarComponent } from '../../shared/chirurgo-toolbar/chirurgo-toolbar.component';
 
 @Component({
   selector: 'app-gestioni-sedi',
   standalone: true,
   imports: [
     CommonModule, ReactiveFormsModule, MatCardModule, MatFormFieldModule,
-    MatInputModule, MatButtonModule, MatIconModule, MatCheckboxModule
-  ],
+    MatInputModule, MatButtonModule, MatIconModule, MatCheckboxModule,
+    ChirurgoToolbarComponent
+],
   templateUrl: './gestioni-sedi.component.html',
   styleUrl: './gestioni-sedi.component.scss'
 })

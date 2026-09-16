@@ -1,0 +1,47 @@
+<app-cliente-toolbar [isHome]="false" [isSedi]="false"></app-cliente-toolbar>
+
+<div class="dettaglio-container" *ngIf="sede">
+  <div class="header-section">
+    <h2 class="title">{{ sede.nome }}</h2>
+    <p class="subtitle">Informazioni sulla sede</p>
+  </div>
+
+  <div class="info-card">
+    <div class="row">
+      <mat-icon>location_on</mat-icon>
+      <span>{{ sede.indirizzo }}</span>
+    </div>
+
+    <div class="row">
+      <mat-icon>schedule</mat-icon>
+      <span>{{ sede.oraInizio }} - {{ sede.oraFine }}</span>
+    </div>
+
+    <div class="row">
+      <mat-icon>free_breakfast</mat-icon>
+      <span>Pausa: {{ sede.pausaInizio }} - {{ sede.pausaFine }}</span>
+    </div>
+  </div>
+
+  <div class="map-container">
+    <iframe
+      width="100%"
+      height="300"
+      style="border: 0; border-radius: 16px"
+      loading="lazy"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"
+      [src]="mapUrl"
+    >
+    </iframe>
+  </div>
+
+  <button
+    mat-raised-button
+    class="prenota-btn"
+    [routerLink]="['/prenotazione', sede.id]"
+  >
+    <mat-icon>event_available</mat-icon>
+    Prenota in questa sede
+  </button>
+</div>

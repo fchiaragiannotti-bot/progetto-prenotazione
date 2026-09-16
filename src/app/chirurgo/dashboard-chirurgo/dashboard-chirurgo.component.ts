@@ -10,6 +10,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router, RouterLink } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import {MatChipsModule} from '@angular/material/chips';
+import { ChirurgoToolbarComponent } from '../../shared/chirurgo-toolbar/chirurgo-toolbar.component';
 
 @Component({
   selector: 'app-dashboard-chirurgo',
@@ -24,8 +25,9 @@ import {MatChipsModule} from '@angular/material/chips';
     MatDatepickerModule,
     RouterLink,
     MatToolbarModule,
-    MatChipsModule
-  ],
+    MatChipsModule,
+    ChirurgoToolbarComponent
+],
   templateUrl: './dashboard-chirurgo.component.html',
   styleUrl: './dashboard-chirurgo.component.scss',
 })

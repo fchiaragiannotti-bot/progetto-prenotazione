@@ -1,44 +1,6 @@
+<app-chirurgo-toolbar [isHome]="true"></app-chirurgo-toolbar>
+
 <div class="dashboard-container">
-
-<mat-toolbar color="primary" class="chirurgo-toolbar">
-  <span class="titolo">Dashboard Chirurgo</span>
-  <span class="spacer"></span>
-
-  <div class="icon-wrapper">
-    <button
-      mat-icon-button
-      (mouseenter)="chipCalendario = true"
-      (mouseleave)="chipCalendario = false"
-       (click)="vaialCalendario()"
-    >
-      <mat-icon>event</mat-icon>
-    </button>
-
-    @if (chipCalendario) {
-      <mat-chip class="chip-floating" color="primary" selected>
-        Visualizza calendario appuntamenti
-      </mat-chip>
-    }
-  </div>
-
-  <div class="icon-wrapper">
-    <button
-      mat-icon-button
-      (mouseenter)="chipSedi = true"
-      (mouseleave)="chipSedi = false"
-      (click)="vaialleSedi()"
-    >
-      <mat-icon>place</mat-icon>
-    </button>
-
-    @if (chipSedi) {
-      <mat-chip class="chip-floating" color="primary" selected>
-        Visualizza o modifica sedi
-      </mat-chip>
-    }
-  </div>
-</mat-toolbar>
-
 
   <mat-card class="calendar-card">
     <h2>Appuntamenti Confermati</h2>
@@ -52,21 +14,21 @@
         <span class="label">Nome</span>
         <span class="value">{{ p.clienteNome }}</span>
       </div>
-        <div class="appointment-row">
+      <div class="appointment-row">
         <span class="label">Cognome</span>
         <span class="value">{{ p.clienteCognome }}</span>
       </div>
-        <div class="appointment-row">
+      <div class="appointment-row">
         <span class="label">Cellulare</span>
         <span class="value">{{ p.cellulare }}</span>
       </div>
       <div class="appointment-row">
         <span class="label">Data</span>
-        <span class="value">{{ p.dataOra.toDate() | date:'dd.MM.yyyy' }}</span>
+        <span class="value">{{ p.dataOra.toDate() | date: "dd.MM.yyyy" }}</span>
       </div>
       <div class="appointment-row">
         <span class="label">Ora</span>
-        <span class="value">{{ p.dataOra.toDate() | date:'HH:mm' }}</span>
+        <span class="value">{{ p.dataOra.toDate() | date: "HH:mm" }}</span>
       </div>
       <div class="appointment-row">
         <span class="label">Sede</span>
@@ -87,21 +49,21 @@
         <span class="label">Nome</span>
         <span class="value">{{ p.clienteNome }}</span>
       </div>
-        <div class="appointment-row">
+      <div class="appointment-row">
         <span class="label">Cognome</span>
         <span class="value">{{ p.clienteCognome }}</span>
       </div>
-        <div class="appointment-row">
+      <div class="appointment-row">
         <span class="label">Cellulare</span>
         <span class="value">{{ p.cellulare }}</span>
       </div>
       <div class="appointment-row">
         <span class="label">Data</span>
-        <span class="value">{{ p.dataOra.toDate() | date:'dd.MM.yyyy' }}</span>
+        <span class="value">{{ p.dataOra.toDate() | date: "dd.MM.yyyy" }}</span>
       </div>
       <div class="appointment-row">
         <span class="label">Ora</span>
-        <span class="value">{{ p.dataOra.toDate() | date:'HH:mm' }}</span>
+        <span class="value">{{ p.dataOra.toDate() | date: "HH:mm" }}</span>
       </div>
       <div class="appointment-row">
         <span class="label">Sede</span>
@@ -109,11 +71,13 @@
       </div>
 
       <div class="actions">
-        <button mat-raised-button color="primary" (click)="accetta(p.id)">Accetta</button>
-        <button mat-raised-button color="warn" (click)="rifiuta(p.id)">Rifiuta</button>
+        <button mat-raised-button color="primary" (click)="accetta(p.id)">
+          Accetta
+        </button>
+        <button mat-raised-button color="warn" (click)="rifiuta(p.id)">
+          Rifiuta
+        </button>
       </div>
     </div>
   </mat-card>
-
 </div>
-

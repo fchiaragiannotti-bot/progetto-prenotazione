@@ -1,0 +1,87 @@
+.dettaglio-container {
+  padding: 32px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.header-section {
+  text-align: center;
+  margin-bottom: 32px;
+
+  .title {
+    color: #0d47a1;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    color: #757575;
+    font-size: 0.95rem;
+  }
+}
+
+.info-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  margin-bottom: 30px;
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+
+    mat-icon {
+      color: #1976d2;
+    }
+  }
+}
+
+.map-container {
+  margin-bottom: 30px;
+}
+
+.prenota-btn {
+  width: 100%;
+  border-radius: 12px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #1976d2;
+}
+.prenota-btn {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  background: linear-gradient(135deg, #0d47a1, #1565c0); /* blu scuro → blu medio */
+  color: #fff;
+
+  box-shadow: 0 4px 14px rgba(13, 71, 161, 0.25); /* blu scuro */
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  mat-icon {
+    font-size: 22px;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(13, 71, 161, 0.35);
+  }
+}

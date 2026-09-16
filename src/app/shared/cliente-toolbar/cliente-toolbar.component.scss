@@ -1,0 +1,132 @@
+.home-toolbar {
+  background: linear-gradient(135deg, #0f1c2e 0%, #142f4a 100%);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 950;
+  padding: 0 24px;
+  height: 72px;
+  transition:
+    height 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  &.scrolled {
+    height: 58px;
+    background: rgba(15, 28, 46, 0.92);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+  }
+  .toolbar-inner {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 24px;
+  }
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .logo-badge {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #26c6da, #00838f);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .logo-cross {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    font-size: 14px;
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    color: #00838f;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    a {
+      position: relative;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 6px 2px;
+      transition: color 0.2s ease;
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        background: #26c6da;
+        transition: width 0.25s ease;
+      }
+      &:hover,
+      &.active {
+        color: #fff;
+      }
+      &:hover::after,
+      &.active::after {
+        width: 100%;
+      }
+    }
+  }
+  .spacer {
+    flex: 1 1 auto;
+  }
+  .cta {
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  .menu-toggle {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .home-toolbar {
+    padding: 0 12px;
+    .nav-links {
+      display: none;
+    }
+    .menu-toggle {
+      display: inline-flex;
+    }
+    .cta {
+      padding: 0 12px;
+      font-size: 0.85rem;
+    }
+    .brand {
+      font-size: 1.05rem;
+    }
+  }
+}
+.home-content {
+  padding: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.home-btn {
+  margin-right: 12px;
+  color: #fff;
+}

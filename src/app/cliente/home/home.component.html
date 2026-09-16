@@ -1,31 +1,46 @@
-<mat-toolbar class="home-toolbar">
-<button mat-icon-button class="menu-toggle" (click)="toggleMenu(); $event.stopPropagation()" [matMenuTriggerFor]="menu">
-        <mat-icon>{{ menuOpen ? 'close' : 'menu' }}</mat-icon>
-      </button>
-    <div class="toolbar">
-      <span class="chirurgo-iniziali">GR</span>
-    <span class="brand">Clinica</span>
+<mat-toolbar class="home-toolbar" [class.scrolled]="isScrolled">
+  <div class="toolbar-inner">
+    <a routerLink="/" class="brand-group">
+      <span class="logo-badge">
+        <span class="logo-initials">GR</span>
+        <mat-icon class="logo-cross">add</mat-icon>
+      </span>
+      <span class="brand">Clinica</span>
+    </a>
 
-  <span class="spacer"></span>
+    <nav class="nav-links">
+      <a  (click)="vaiaiTrattamenti()">Trattamenti</a>
+      <a  (click)="vaialleSedi()">Le nostre sedi</a>
+      <a (click)="vaiallePrenotazioni()">Le mie prenotazioni</a>
+    </nav>
 
-  <button mat-raised-button color="accent" routerLink="/prenotazione" class="cta">
-    Prenota subito
-  </button>
-</div>
+    <span class="spacer"></span>
+
+    <button mat-raised-button color="accent" routerLink="/prenotazione" class="cta">
+      Prenota subito
+    </button>
+
+    <button
+      mat-icon-button
+      class="menu-toggle"
+      (click)="toggleMenu(); $event.stopPropagation()"
+      [matMenuTriggerFor]="menu"
+      aria-label="Apri menu"
+    >
+      <mat-icon>{{ menuOpen ? 'close' : 'menu' }}</mat-icon>
+    </button>
+  </div>
 
   <mat-menu #menu="matMenu">
-    <button mat-menu-item routerLink="/trattamenti">
+    <button mat-menu-item (click)="vaiaiTrattamenti()">
       <mat-icon>medical_services</mat-icon> Trattamenti
     </button>
-    <button mat-menu-item routerLink="/sedi">
+    <button mat-menu-item (click)="vaialleSedi()">
       <mat-icon>place</mat-icon> Le nostre sedi
     </button>
-    <button mat-menu-item routerLink="/le-mie-prenotazioni">
+    <button mat-menu-item (click)="vaiallePrenotazioni()">
       <mat-icon>event</mat-icon> Le mie prenotazioni
     </button>
   </mat-menu>
 </mat-toolbar>
-
-<main class="home-content">
-  <!-- contenuto pagina home -->
-</main>
+<app-video-carousel></app-video-carousel>

@@ -1,0 +1,62 @@
+<mat-toolbar color="primary" class="chirurgo-toolbar">
+  <span class="titolo">Dashboard Chirurgo</span>
+
+  <span class="spacer"></span>
+
+  <div class="toolbar-actions">
+    <div *ngIf="!isCalendario" class="icon-wrapper">
+      <button
+        mat-icon-button
+        (mouseenter)="chipCalendario = true"
+        (mouseleave)="chipCalendario = false"
+        (click)="vaialCalendario()"
+        aria-label="Vai al calendario"
+      >
+        <mat-icon>event</mat-icon>
+      </button>
+
+      @if (chipCalendario) {
+        <mat-chip class="chip-floating" color="primary" selected>
+          Visualizza calendario appuntamenti
+        </mat-chip>
+      }
+    </div>
+
+    <div *ngIf="!isSedi" class="icon-wrapper">
+      <button
+        mat-icon-button
+        (mouseenter)="chipSedi = true"
+        (mouseleave)="chipSedi = false"
+        (click)="vaialleSedi()"
+        aria-label="Vai alle sedi"
+      >
+        <mat-icon>place</mat-icon>
+      </button>
+
+      @if (chipSedi) {
+        <mat-chip class="chip-floating" color="primary" selected>
+          Visualizza o modifica sedi
+        </mat-chip>
+      }
+    </div>
+
+      <div  *ngIf="!isHome" class="icon-wrapper">
+      <button
+        mat-icon-button
+        (mouseenter)="chipHome = true"
+        (mouseleave)="chipHome = false"
+        (click)="vaiallaHome()"
+        aria-label="Vai alla Home"
+      >
+        <mat-icon>home</mat-icon>
+      </button>
+
+      @if (chipHome) {
+        <mat-chip class="chip-floating" color="primary" selected>
+Ritorna alla home
+        </mat-chip>
+      }
+    </div>
+  </div>
+
+</mat-toolbar>
