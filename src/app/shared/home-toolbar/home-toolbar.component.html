@@ -1,0 +1,111 @@
+<mat-toolbar class="home-toolbar" [class.scrolled]="isScrolled">
+  <div class="toolbar-inner">
+
+    <a routerLink="/" class="brand-group">
+      <span class="logo-badge">
+        <span class="logo-initials">GR</span>
+      </span>
+      <span class="brand">Clinica</span>
+    </a>
+
+    <nav class="nav-links">
+
+      <ng-container *ngIf="!isLogged">
+        <a routerLink="/trattamenti" routerLinkActive="active">Trattamenti</a>
+        <a routerLink="/visualizzaSedi" routerLinkActive="active">Le nostre sedi</a>
+        <a routerLink="/login-cliente" routerLinkActive="active">Login</a>
+      </ng-container>
+
+      <ng-container *ngIf="isLogged && isCliente">
+        <a routerLink="/trattamenti" routerLinkActive="active">Trattamenti</a>
+        <a routerLink="/visualizzaSedi" routerLinkActive="active">Le nostre sedi</a>
+        <a routerLink="/cliente" routerLinkActive="active">Le mie prenotazioni</a>
+
+        <button mat-button class="logout-btn" (click)="logout()">
+          <mat-icon style="color: white">logout</mat-icon>
+          <span style="color: white">Logout</span>
+        </button>
+      </ng-container>
+
+      <ng-container *ngIf="isLogged && isChirurgo">
+        <a routerLink="/chirurgo" routerLinkActive="active">Dashboard</a>
+        <a routerLink="/chirurgo/sedi" routerLinkActive="active">Gestione sedi</a>
+        <a routerLink="/chirurgo/calendario" routerLinkActive="active">Calendario</a>
+
+        <button mat-button class="logout-btn" (click)="logout()">
+          <mat-icon style="color: white">logout</mat-icon>
+          <span style="color: white">Logout</span>
+        </button>
+      </ng-container>
+
+    </nav>
+
+    <span class="spacer"></span>
+
+    <button
+      mat-raised-button
+      color="accent"
+      routerLink="/prenotazione"
+      class="cta"
+    >
+      Prenota subito
+    </button>
+
+    <button
+      mat-icon-button
+      class="menu-toggle"
+      (click)="toggleMenu(); $event.stopPropagation()"
+      [matMenuTriggerFor]="menu"
+    >
+      <mat-icon>{{ menuOpen ? "close" : "menu" }}</mat-icon>
+    </button>
+
+  </div>
+
+  <mat-menu #menu="matMenu" class="mobile-nav-menu">
+
+    <ng-container *ngIf="!isLogged">
+      <button mat-menu-item routerLink="/trattamenti">
+        <mat-icon>medical_services</mat-icon> Trattamenti
+      </button>
+      <button mat-menu-item routerLink="/visualizzaSedi">
+        <mat-icon>place</mat-icon> Le nostre sedi
+      </button>
+      <button mat-menu-item routerLink="/login-cliente">
+        <mat-icon>login</mat-icon> Login
+      </button>
+    </ng-container>
+
+    <ng-container *ngIf="isLogged && isCliente">
+      <button mat-menu-item routerLink="/trattamenti">
+        <mat-icon>medical_services</mat-icon> Trattamenti
+      </button>
+      <button mat-menu-item routerLink="/visualizzaSedi">
+        <mat-icon>place</mat-icon> Le nostre sedi
+      </button>
+      <button mat-menu-item routerLink="/cliente">
+        <mat-icon>event</mat-icon> Le mie prenotazioni
+      </button>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon> Logout
+      </button>
+    </ng-container>
+
+    <ng-container *ngIf="isLogged && isChirurgo">
+      <button mat-menu-item routerLink="/chirurgo">
+        <mat-icon>dashboard</mat-icon> Dashboard
+      </button>
+      <button mat-menu-item routerLink="/chirurgo/sedi">
+        <mat-icon>place</mat-icon> Gestione sedi
+      </button>
+      <button mat-menu-item routerLink="/chirurgo/calendario">
+        <mat-icon>event</mat-icon> Calendario
+      </button>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon> Logout
+      </button>
+    </ng-container>
+
+  </mat-menu>
+
+</mat-toolbar>

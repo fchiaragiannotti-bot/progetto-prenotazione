@@ -35,13 +35,34 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #26c6da, #00838f);
-    font-weight: 700;
-    font-size: 0.95rem;
+    background: radial-gradient(circle at 30% 30%, #1e2a3a, #0f1c2e);
+    box-shadow:
+      0 0 12px rgba(38, 198, 218, 0.25),
+      inset 0 0 6px rgba(255, 255, 255, 0.08);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(38, 198, 218, 0.45);
+      box-shadow: 0 0 8px rgba(38, 198, 218, 0.35);
+    }
   }
+
+  .logo-initials {
+    position: relative;
+    z-index: 1;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    color: #e8f9ff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
   .logo-cross {
     position: absolute;
     bottom: -4px;
@@ -129,4 +150,31 @@
 .home-btn {
   margin-right: 12px;
   color: #fff;
+}
+.logout-btn {
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+}
+
+.menu-toggle {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 6px;
+  backdrop-filter: blur(6px);
+  transition: background 0.25s ease;
+
+  mat-icon {
+    color: #e8f9ff;
+    font-size: 26px;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
 }
