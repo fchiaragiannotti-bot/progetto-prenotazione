@@ -1,58 +1,52 @@
+<app-cliente-toolbar [isHome]="false" [isPrenotazioni]="true"></app-cliente-toolbar>
+
 <div class="cliente-container">
-
-  <header class="topbar">
-    <div class="left">
-      <button mat-icon-button class="menu-toggle" (click)="toggleMenu(); $event.stopPropagation()"[matMenuTriggerFor]="menu">
-        <mat-icon>{{ menuOpen ? 'close' : 'menu' }}</mat-icon>
-      </button>
-      <button mat-icon-button routerLink="/" matTooltip="Torna alla home">
-        <mat-icon>home</mat-icon>
-      </button>
-      <span class="title">Area Cliente</span>
-    </div>
-
-    <div class="right">
-      <button mat-raised-button color="accent" routerLink="/prenotazione" class="cta">
-        Prenota
-      </button>
-      <mat-icon>account_circle</mat-icon>
-      <span class="username">{{ clienteNome }}</span>
-    </div>
-  </header>
-  <mat-menu #menu="matMenu">
-    <button mat-menu-item (click)="vai('prenotazioni')">
-        <mat-icon>event</mat-icon> Prenotazioni
-    </button>
-     <button mat-menu-item (click)="vai('profilo')">
-        <mat-icon>person</mat-icon> Profilo
-    </button>
-     <button mat-menu-item (click)="vai('logout')">
-        <mat-icon>logout</mat-icon> Logout
-    </button>
-  </mat-menu>
-  
 
   <main class="content">
     <mat-card class="cliente-card">
-      <h2>Le tue prenotazioni</h2>
+      <h2 class="section-title">Le tue prenotazioni</h2>
 
       <p *ngIf="prenotazioni.length === 0" class="empty-state">
         Non hai ancora prenotazioni.
       </p>
 
-      <div *ngFor="let p of prenotazioni" class="appointment-item">
-        <div class="appointment-row">
-          <span class="label">Data</span>
-          <span class="value">{{ p.dataOra.toDate() | date:'dd.MM.yyyy' }}</span>
+      <div *ngFor="let p of prenotazioni" class="appointment-card">
+
+        <div class="accent-bar"></div>
+
+        <div class="appointment-content">
+
+          <div class="row">
+            <mat-icon class="icon">event</mat-icon>
+            <span class="label">Data</span>
+            <span class="value">{{ p.dataOra.toDate() | date:'dd.MM.yyyy' }}</span>
+          </div>
+
+          <div class="row">
+            <mat-icon class="icon">schedule</mat-icon>
+            <span class="label">Ora</span>
+            <span class="value">{{ p.dataOra.toDate() | date:'HH:mm' }}</span>
+          </div>
+
+          <div class="row">
+            <mat-icon class="icon">place</mat-icon>
+            <span class="label">Sede</span>
+            <span class="value">{{ p.sedeNome }}</span>
+          </div>
+
+          <div class="row">
+            <mat-icon class="icon">info</mat-icon>
+            <span class="label">Stato</span>
+            <span class="value stato"
+                  [class.attesa]="p.stato === 'in_attesa'"
+                  [class.accettata]="p.stato === 'accettata'"
+                  [class.rifiutata]="p.stato === 'rifiutata'">
+              {{ p.stato }}
+            </span>
+          </div>
+
         </div>
-        <div class="appointment-row">
-          <span class="label">Ora</span>
-          <span class="value">{{ p.dataOra.toDate() | date:'HH:mm' }}</span>
-        </div>
-        <div class="appointment-row">
-          <span class="label">Sede</span>
-          <span class="value">{{ p.sedeNome }}</span>
-        </div>
+
       </div>
     </mat-card>
   </main>

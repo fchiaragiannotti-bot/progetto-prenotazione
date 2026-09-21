@@ -2,3 +2,42 @@
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.mobile-nav-menu.mat-mdc-menu-panel {
+  background: rgba(15, 28, 46, 0.85) !important;
+  backdrop-filter: blur(14px) saturate(160%);
+  border-radius: 14px !important;
+  padding: 8px 0;
+  border: 1px solid rgba(38, 198, 218, 0.25);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.45),
+    0 0 12px rgba(38, 198, 218, 0.25);
+  min-width: 220px;
+}
+
+.mobile-nav-menu .mat-mdc-menu-item {
+  color: #e8f9ff !important;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  min-height: 48px;
+  transition: background 0.25s ease;
+
+  .mdc-list-item__primary-text {
+    color: #e8f9ff !important;
+  }
+
+  .mat-icon {
+    color: #26c6da !important;
+    margin-right: 12px;
+  }
+
+  &:hover {
+    background: rgba(38, 198, 218, 0.14) !important;
+  }
+}
+
+.mobile-nav-menu .menu-logout-item {
+  .mat-icon {
+    color: #ff6b6b !important;
+  }
+}

@@ -16,6 +16,7 @@ import { TrattamentiService } from '../../../services/trattamenti.service';
 import { PrenotazioniService } from '../../../services/prenotazioni.service';
 import { Sede } from '../../../model/sede.model';
 import { Trattamento } from '../../../model/trattamento.model';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-prenotazione-cliente',
@@ -41,7 +42,9 @@ export class PrenotazioneClienteComponent implements OnInit {
   private prenotazioniService = inject(PrenotazioniService);
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);
- private route=inject(ActivatedRoute)
+ private route=inject(ActivatedRoute);
+ private auth=inject(AuthService);
+ 
   sedi: Sede[] = [];
   trattamentiFiltrati: Trattamento[] = [];
   private tuttiTrattamenti: Trattamento[] = [];
@@ -265,6 +268,7 @@ ngOnInit() {
     this.inviando = true;
     try {
       await this.prenotazioniService.creaPrenotazione({
+        clienteId: this.auth.uid,
         clienteNome: valori.clienteNome!,
         clienteCognome: valori.clienteCognome!,
         clienteContatto: valori.clienteContatto!,

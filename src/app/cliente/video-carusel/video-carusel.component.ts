@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 
@@ -12,7 +13,7 @@ export interface VideoTestimonianza {
 @Component({
   selector: 'app-video-carousel',
   standalone: true,
-  imports: [MatIconModule],
+  imports: [MatIconModule, CommonModule],
     templateUrl: './video-carusel.component.html',
   styleUrl: './video-carusel.component.scss'
 })

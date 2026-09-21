@@ -1,7 +1,37 @@
-<h2>Registrazione Cliente</h2>
+<div class="reg-container">
+  <mat-card class="reg-card">
 
-<input [(ngModel)]="nome" placeholder="Nome">
-<input [(ngModel)]="email" placeholder="Email">
-<input [(ngModel)]="telefono" placeholder="Telefono">
+    <h2 class="title">Registrazione Cliente</h2>
+    <p class="subtitle">Crea il tuo account per prenotare</p>
 
-<button (click)="registra()">Registrati</button>
+    <form (ngSubmit)="registra()">
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Nome</mat-label>
+        <input matInput [(ngModel)]="nome" name="nome" required />
+        <mat-icon matSuffix>person</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Email</mat-label>
+        <input matInput [(ngModel)]="email" name="email" required />
+        <mat-icon matSuffix>mail</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Password</mat-label>
+        <input matInput [(ngModel)]="password" name="password" type="password" required />
+        <mat-icon matSuffix>lock</mat-icon>
+      </mat-form-field>
+
+      <p class="errore" *ngIf="errore">{{ errore }}</p>
+
+      <button mat-raised-button class="reg-btn" type="submit">
+        <mat-icon>check_circle</mat-icon>
+        Registrati
+      </button>
+
+    </form>
+
+  </mat-card>
+</div>

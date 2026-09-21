@@ -19,6 +19,7 @@ import { addMinutes } from 'date-fns';
 import { PrenotazioniService } from '../../../services/prenotazioni.service';
 import { TrattamentiService } from '../../../services/trattamenti.service';
 import { ChirurgoToolbarComponent } from '../../shared/chirurgo-toolbar/chirurgo-toolbar.component';
+import { HomeToolbarComponent } from '../../shared/home-toolbar/home-toolbar.component';
 
 
 @Component({
@@ -29,7 +30,8 @@ import { ChirurgoToolbarComponent } from '../../shared/chirurgo-toolbar/chirurgo
   imports: [
     CommonModule,
     CalendarModule,
-    ChirurgoToolbarComponent
+    ChirurgoToolbarComponent,
+    HomeToolbarComponent
 ],
 
   providers: [

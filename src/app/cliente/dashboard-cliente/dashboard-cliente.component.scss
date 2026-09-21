@@ -1,118 +1,88 @@
 .cliente-container {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-/* TOP BAR */
-.topbar {
-  background: #0f1c2e;
-  color: white;
-  padding: 15px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 950;
-}
-
-.topbar .left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.topbar .title {
-  font-size: 1.4rem;
-  font-weight: 600;
-}
-
-.topbar .right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-
-/* CONTENT */
-.content {
-  flex: 1;
-  padding: 20px;
-}
-
-/* CARD ESTERNA */
-.cliente-card {
-  background: white;
-  border: 2px solid #90caf9;
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  max-width: 800px;
+  padding: 32px 24px;
+  max-width: 1100px;
   margin: 0 auto;
 }
 
-.empty-state {
-  color: #757575;
-  font-style: italic;
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #0d47a1;
+  margin-bottom: 20px;
 }
 
-/* CARD SINGOLA PRENOTAZIONE */
-.appointment-item {
-  background: #fafafa;
-  border-radius: 12px;
-  padding: 16px;
-  margin-top: 15px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+.empty-state {
+  text-align: center;
+  color: #757575;
+  margin-top: 20px;
+}
+
+.appointment-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(25,118,210,0.18);
+  }
+}
+
+.accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(135deg, #1976d2, #1565c0);
+  border-radius: 18px 18px 0 0;
+}
+
+.appointment-content {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 14px;
 }
 
-.appointment-row {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid #eee;
-  padding-bottom: 4px;
-
-  .label {
-    font-weight: 600;
-    color: #555;
-  }
-
-  .value {
-    color: #0f1c2e;
-  }
-
-  &:last-child {
-    border-bottom: none;
-  }
-}
-
-/* DESKTOP: card un po' più larga e voci menu allineate meglio */
-@media (min-width: 768px) {
-  .appointment-row .label {
-    min-width: 80px;
-  }
-}
-
-/* MOBILE STRETTO */
-@media (max-width: 480px) {
-  .cliente-card {
-    padding: 14px;
-    border-radius: 12px;
-  }
-
-  .topbar .title {
-    font-size: 1.1rem;
-  }
-}
-.topbar .right {
+.row {
   display: flex;
   align-items: center;
   gap: 12px;
 
-  .cta {
-    margin-right: 4px;
+  .icon {
+    color: #1976d2;
+    font-size: 22px;
+  }
+
+  .label {
+    font-weight: 600;
+    color: #0d47a1;
+    width: 80px;
+  }
+
+  .value {
+    color: #424242;
+    font-size: 1rem;
+  }
+
+  .stato {
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+
+  .attesa {
+    color: #ff9800;
+  }
+
+  .accettata {
+    color: #4caf50;
+  }
+
+  .rifiutata {
+    color: #f44336;
   }
 }

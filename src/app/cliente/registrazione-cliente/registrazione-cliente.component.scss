@@ -1,0 +1,67 @@
+.reg-container {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.reg-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 28px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.title {
+  color: #0d47a1;
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: #757575;
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+
+.full {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.errore {
+  color: #d32f2f;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.reg-btn {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  background: linear-gradient(135deg, #0d47a1, #1565c0);
+  color: #fff;
+
+  box-shadow: 0 4px 14px rgba(13, 71, 161, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  mat-icon {
+    font-size: 22px;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(13, 71, 161, 0.35);
+  }
+}

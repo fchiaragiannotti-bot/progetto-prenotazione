@@ -1,0 +1,42 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-accent"></div>
+
+    <div class="login-header">
+      <span class="icon-badge">
+        <mat-icon>person</mat-icon>
+      </span>
+      <div>
+        <h2 class="title">Accesso Cliente</h2>
+        <p class="subtitle">Inserisci le tue credenziali per accedere</p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="accedi()">
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Email</mat-label>
+        <input matInput [(ngModel)]="email" name="email" required />
+        <mat-icon matSuffix>mail</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Password</mat-label>
+        <input matInput [(ngModel)]="password" name="password" type="password" required />
+        <mat-icon matSuffix>lock</mat-icon>
+      </mat-form-field>
+
+      <p class="errore" *ngIf="errore">{{ errore }}</p>
+
+      <button mat-raised-button color="primary" class="login-btn" type="submit">
+        <mat-icon>login</mat-icon>
+        Accedi
+      </button>
+
+    </form>
+
+    <a routerLink="/registrazione-cliente" class="register-link">
+      Non hai un account? Registrati
+    </a>
+  </div>
+</div>

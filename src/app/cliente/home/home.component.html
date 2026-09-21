@@ -1,46 +1,98 @@
-<mat-toolbar class="home-toolbar" [class.scrolled]="isScrolled">
-  <div class="toolbar-inner">
-    <a routerLink="/" class="brand-group">
-      <span class="logo-badge">
-        <span class="logo-initials">GR</span>
-        <mat-icon class="logo-cross">add</mat-icon>
-      </span>
-      <span class="brand">Clinica</span>
-    </a>
-
-    <nav class="nav-links">
-      <a  (click)="vaiaiTrattamenti()">Trattamenti</a>
-      <a  (click)="vaialleSedi()">Le nostre sedi</a>
-      <a (click)="vaiallePrenotazioni()">Le mie prenotazioni</a>
-    </nav>
-
-    <span class="spacer"></span>
-
-    <button mat-raised-button color="accent" routerLink="/prenotazione" class="cta">
-      Prenota subito
-    </button>
-
-    <button
-      mat-icon-button
-      class="menu-toggle"
-      (click)="toggleMenu(); $event.stopPropagation()"
-      [matMenuTriggerFor]="menu"
-      aria-label="Apri menu"
-    >
-      <mat-icon>{{ menuOpen ? 'close' : 'menu' }}</mat-icon>
-    </button>
+<app-cliente-toolbar [isHome]="true"></app-cliente-toolbar>
+<section class="chirurgo-section">
+  <div class="reviews-header">
+    <span class="reviews-icon-badge">
+      <mat-icon>verified</mat-icon>
+    </span>
+    <h2 class="title">Il tuo medico di fiducia</h2>
+    <p class="subtitle">
+      Esperienza, formazione e ricerca al servizio della tua pelle
+    </p>
   </div>
 
-  <mat-menu #menu="matMenu">
-    <button mat-menu-item (click)="vaiaiTrattamenti()">
-      <mat-icon>medical_services</mat-icon> Trattamenti
-    </button>
-    <button mat-menu-item (click)="vaialleSedi()">
-      <mat-icon>place</mat-icon> Le nostre sedi
-    </button>
-    <button mat-menu-item (click)="vaiallePrenotazioni()">
-      <mat-icon>event</mat-icon> Le mie prenotazioni
-    </button>
-  </mat-menu>
-</mat-toolbar>
-<app-video-carousel></app-video-carousel>
+  <div class="chirurgo-card">
+    <div class="chirurgo-accent"></div>
+
+    <div class="chirurgo-main">
+      <div class="chirurgo-avatar">
+        <mat-icon>person</mat-icon>
+      </div>
+
+      <div class="chirurgo-intro">
+        <h3>Dott. Gianluca Russo</h3>
+        <p class="ordine">N. Iscrizione all'Ordine: 0000006067</p>
+
+        <p class="bio">
+          Laureato in Medicina e Chirurgia presso la Seconda Università di
+          Napoli, il Dott. Russo ha proseguito la sua formazione con il Master
+          Universitario di II livello in Medicina Estetica all'Università Tor
+          Vergata di Roma e con il Corso di Formazione Specifica in Medicina
+          Estetica presso la Scuola Internazionale di Medicina Estetica,
+          Fondazione Fatebenefratelli di Roma, dove dal 2010 è Tutor e docente.
+        </p>
+
+        <p class="bio">
+          È Presidente Nazionale della Società Italiana Radiofrequenza Non
+          Ablativa, socio della Società Italiana di Medicina Estetica e
+          dell'Accademia Italiana di Medicina Estetica. Svolge attività di
+          ricerca, è autore di diverse pubblicazioni scientifiche e partecipa
+          regolarmente a Congressi Nazionali e Internazionali.
+        </p>
+
+        <p class="sede-attivita">
+          <mat-icon class="mini-icon">location_on</mat-icon>
+          Libero professionista con studio a Santa Maria Capua Vetere, provincia
+          di Caserta
+        </p>
+      </div>
+    </div>
+
+    <div class="credenziali-grid">
+      <div class="credenziale">
+        <mat-icon>school</mat-icon>
+        <span>Master II livello in Medicina Estetica — Tor Vergata, Roma</span>
+      </div>
+      <div class="credenziale">
+        <mat-icon>military_tech</mat-icon>
+        <span
+          >Presidente Nazionale Società Italiana Radiofrequenza Non
+          Ablativa</span
+        >
+      </div>
+      <div class="credenziale">
+        <mat-icon>groups</mat-icon>
+        <span>Docente e Tutor, Fondazione Fatebenefratelli, dal 2010</span>
+      </div>
+      <div class="credenziale">
+        <mat-icon>menu_book</mat-icon>
+        <span
+          >Autore di pubblicazioni scientifiche, relatore a congressi
+          internazionali</span
+        >
+      </div>
+    </div>
+  </div>
+
+  <div class="trattamenti-studio">
+    <h3 class="sub-title">Trattamenti dello studio</h3>
+    <div class="trattamenti-chips">
+      <span class="chip" *ngFor="let t of trattamentiStudio">{{ t }}</span>
+    </div>
+  </div>
+</section>
+
+<!-- <app-video-carousel></app-video-carousel> -->
+
+<section class="reviews-section">
+  <div class="reviews-header">
+    <span class="reviews-icon-badge">
+      <mat-icon>reviews</mat-icon>
+    </span>
+    <h2 class="title">Le storie dei nostri pazienti</h2>
+    <p class="subtitle">Cosa raccontano di noi su Google</p>
+  </div>
+
+  <div class="elfsight-wrapper">
+    <div id="JFWebsiteWidget-01a0c30aefc870008f2fecdef65637deaf24"></div>
+  </div>
+</section>
